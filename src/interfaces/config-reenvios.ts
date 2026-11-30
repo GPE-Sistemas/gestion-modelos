@@ -43,6 +43,14 @@ export type ISoflexConfig = z.infer<typeof SoflexConfigSchema>;
 /** Datos propios de cada emergencia declarada en el esquema "Objetivos AVL"
  *  de la DGSPCB. Las credenciales (url + token) NO van acá: son del prestador
  *  y viven en `cliente.config.integracionObjetivosAVL`. */
+/** Datos propios del reenvío Cersat. */
+export const CersatConfigSchema = z.object({
+  /** Nombre del proveedor del servicio que se envía en el campo `Proveedor`
+   *  de la trama. Identifica ante el receptor el origen del tráfico. */
+  proveedor: z.string().optional(),
+});
+export type ICersatConfig = z.infer<typeof CersatConfigSchema>;
+
 export const ObjetivoAVLConfigSchema = z.object({
   /** Identificador del dispositivo que reporta la posición. Tiene que ser
    *  EXACTAMENTE el mismo que el operador cargó al dar de alta el Suceso en
@@ -67,6 +75,7 @@ export const OpcionesReenvioSchema = z.object({
   reglasReenvio: z.array(ReglaReenvioSchema).optional(), //Especifica condiciones de cómo reenviar, dependiendo de cómo llegó la data recibida
   opcionesSoflex: SoflexConfigSchema.optional(),
   opcionesObjetivoAVL: ObjetivoAVLConfigSchema.optional(),
+  opcionesCersat: CersatConfigSchema.optional(),
 });
 export type IOpcionesReenvio = z.infer<typeof OpcionesReenvioSchema>;
 

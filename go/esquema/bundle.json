@@ -2234,6 +2234,17 @@
    },
    "additionalProperties": false
   },
+  "CersatConfigSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CersatConfigSchema",
+   "type": "object",
+   "properties": {
+    "proveedor": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "CertificadoEntidadSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CertificadoEntidadSchema",
@@ -35418,6 +35429,9 @@
     },
     "opcionesObjetivoAVL": {
      "$ref": "#/$defs/ObjetivoAVLConfigSchema"
+    },
+    "opcionesCersat": {
+     "$ref": "#/$defs/CersatConfigSchema"
     }
    },
    "additionalProperties": false
