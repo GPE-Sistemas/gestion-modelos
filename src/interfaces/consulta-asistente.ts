@@ -83,6 +83,22 @@ export const PedidoValoracionAsistenteSchema = z
   });
 export type IPedidoValoracionAsistente = z.input<typeof PedidoValoracionAsistenteSchema>;
 
+// Lo que el filtro de seguridad de gestion-asistente sacó de la respuesta antes de mostrarla (hallazgo CH-01 del
+// pentest de Chirix): un texto plantado en un dato (una nota, un nombre) puede hacer que el modelo escriba HTML, una
+// imagen o un link hacia afuera, que el navegador cargaría sin un clic con datos de la charla en la URL. Se guarda
+// para auditar: una consulta con bloqueos es un intento (o un modelo que se equivocó) que hay que mirar.
+export const TipoBloqueoAsistenteSchema = z.enum(['html', 'imagen', 'link externo', 'url suelta']);
+export type TipoBloqueoAsistente = z.infer<typeof TipoBloqueoAsistenteSchema>;
+export const MAX_VALOR_BLOQUEO_ASISTENTE = 300;
+export const MAX_BLOQUEOS_ASISTENTE = 20;
+export const BloqueoAsistenteSchema = z.object({
+  tipo: TipoBloqueoAsistenteSchema,
+  // Lo que se sacó, recortado.
+  valor: z.string().max(MAX_VALOR_BLOQUEO_ASISTENTE),
+});
+export type IBloqueoAsistente = z.infer<typeof BloqueoAsistenteSchema>;
+export const BloqueosAsistenteSchema = z.array(BloqueoAsistenteSchema).max(MAX_BLOQUEOS_ASISTENTE);
+
 // Desde dónde se preguntó: el chat de la web o la app. Fuera de la web el asistente puede responder distinto, así
 // que para revisar una respuesta hay que saber de cuál vino.
 export const CanalAsistenteSchema = z.enum(['web', 'android', 'ios']);
@@ -116,6 +132,8 @@ export const ConsultaAsistenteSchema = z
     ms: z.number().optional(),
     resultado: ResultadoConsultaAsistenteSchema,
     error: z.string().optional(),
+    // Ausente si el filtro de seguridad no sacó nada de la respuesta.
+    bloqueos: BloqueosAsistenteSchema.optional().meta({ 'x-bson': 'mixed' }),
     // Ausente mientras el usuario no votó la respuesta.
     valoracion: ValoracionAsistenteSchema.optional().meta({ 'x-bson': 'mixed' }),
     // Populate
