@@ -1580,6 +1580,34 @@
    ],
    "additionalProperties": false
   },
+  "BloqueoAsistenteSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/BloqueoAsistenteSchema",
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "$ref": "#/$defs/TipoBloqueoAsistenteSchema"
+    },
+    "valor": {
+     "type": "string",
+     "maxLength": 300
+    }
+   },
+   "required": [
+    "tipo",
+    "valor"
+   ],
+   "additionalProperties": false
+  },
+  "BloqueosAsistenteSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/BloqueosAsistenteSchema",
+   "maxItems": 20,
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/BloqueoAsistenteSchema"
+   }
+  },
   "BotonBluetoothSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/BotonBluetoothSchema",
@@ -6178,6 +6206,10 @@
     "error": {
      "type": "string"
     },
+    "bloqueos": {
+     "x-bson": "mixed",
+     "$ref": "#/$defs/BloqueosAsistenteSchema"
+    },
     "valoracion": {
      "x-bson": "mixed",
      "$ref": "#/$defs/ValoracionAsistenteSchema"
@@ -8313,6 +8345,10 @@
     },
     "error": {
      "type": "string"
+    },
+    "bloqueos": {
+     "x-bson": "mixed",
+     "$ref": "#/$defs/BloqueosAsistenteSchema"
     },
     "valoracion": {
      "x-bson": "mixed",
@@ -44525,6 +44561,17 @@
    "enum": [
     "PorcentajeFijo",
     "IPC"
+   ]
+  },
+  "TipoBloqueoAsistenteSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoBloqueoAsistenteSchema",
+   "type": "string",
+   "enum": [
+    "html",
+    "imagen",
+    "link externo",
+    "url suelta"
    ]
   },
   "TipoCamaraSchema": {
