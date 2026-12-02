@@ -5773,404 +5773,70 @@
   "ConfigPerfilSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ConfigPerfilSchema",
-   "anyOf": [
-    {
-     "type": "object",
-     "properties": {
-      "_id": {
-       "type": "string"
-      },
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "idsAncestros": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "cliente": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idCliente",
-        "foreignField": "_id",
-        "justOne": true
-       },
-       "$ref": "#/$defs/ClienteSchema"
-      },
-      "ancestros": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idsAncestros",
-        "foreignField": "_id",
-        "justOne": false
-       },
-       "type": "array",
-       "items": {
-        "$ref": "#/$defs/ClienteSchema"
-       }
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+   "type": "object",
+   "properties": {
+    "_id": {
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "_id": {
-       "type": "string"
-      },
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "idsAncestros": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "cliente": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idCliente",
-        "foreignField": "_id",
-        "justOne": true
-       },
-       "$ref": "#/$defs/ClienteSchema"
-      },
-      "ancestros": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idsAncestros",
-        "foreignField": "_id",
-        "justOne": false
-       },
-       "type": "array",
-       "items": {
-        "$ref": "#/$defs/ClienteSchema"
-       }
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria GPE"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "_id": {
-       "type": "string"
-      },
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "idsAncestros": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "cliente": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idCliente",
-        "foreignField": "_id",
-        "justOne": true
-       },
-       "$ref": "#/$defs/ClienteSchema"
-      },
-      "ancestros": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idsAncestros",
-        "foreignField": "_id",
-        "justOne": false
-       },
-       "type": "array",
-       "items": {
-        "$ref": "#/$defs/ClienteSchema"
-       }
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria Wellness"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "nombre": {
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "_id": {
-       "type": "string"
-      },
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "idsAncestros": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "cliente": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idCliente",
-        "foreignField": "_id",
-        "justOne": true
-       },
-       "$ref": "#/$defs/ClienteSchema"
-      },
-      "ancestros": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idsAncestros",
-        "foreignField": "_id",
-        "justOne": false
-       },
-       "type": "array",
-       "items": {
-        "$ref": "#/$defs/ClienteSchema"
-       }
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria ACTIS FING General"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "global": {
+     "type": "boolean"
     },
-    {
-     "type": "object",
-     "properties": {
-      "_id": {
-       "type": "string"
-      },
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "idsAncestros": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "cliente": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idCliente",
-        "foreignField": "_id",
-        "justOne": true
-       },
-       "$ref": "#/$defs/ClienteSchema"
-      },
-      "ancestros": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idsAncestros",
-        "foreignField": "_id",
-        "justOne": false
-       },
-       "type": "array",
-       "items": {
-        "$ref": "#/$defs/ClienteSchema"
-       }
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria ACTIS FING Dimming"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "_id": {
-       "type": "string"
-      },
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "idsAncestros": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "array",
-       "items": {
-        "type": "string"
-       }
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "cliente": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idCliente",
-        "foreignField": "_id",
-        "justOne": true
-       },
-       "$ref": "#/$defs/ClienteSchema"
-      },
-      "ancestros": {
-       "x-populate": {
-        "ref": "ClienteSchema",
-        "localField": "idsAncestros",
-        "foreignField": "_id",
-        "justOne": false
-       },
-       "type": "array",
-       "items": {
-        "$ref": "#/$defs/ClienteSchema"
-       }
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria CitiLight"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
+    },
+    "tipoConfig": {
+     "type": "string",
+     "const": "Luminaria"
+    },
+    "valores": {
+     "x-bson": "mixed"
+    },
+    "migracion": {
+     "$ref": "#/$defs/MigracionConfigPerfilSchema"
+    },
+    "cliente": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idCliente",
+      "foreignField": "_id",
+      "justOne": true
      },
-     "additionalProperties": false
+     "$ref": "#/$defs/ClienteSchema"
+    },
+    "ancestros": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idsAncestros",
+      "foreignField": "_id",
+      "justOne": false
+     },
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ClienteSchema"
+     }
     }
-   ],
+   },
+   "additionalProperties": false,
    "x-collection": "configperfils"
   },
   "ConfigReenvioCacheSchema": {
@@ -8439,212 +8105,38 @@
   "CreateConfigPerfilSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CreateConfigPerfilSchema",
-   "anyOf": [
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+   "type": "object",
+   "properties": {
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria GPE"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "nombre": {
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria Wellness"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "global": {
+     "type": "boolean"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria ACTIS FING General"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria ACTIS FING Dimming"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "tipoEntidad": {
+     "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria CitiLight"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "additionalProperties": false
+    "tipoConfig": {
+     "type": "string",
+     "const": "Luminaria"
+    },
+    "valores": {
+     "x-bson": "mixed"
+    },
+    "migracion": {
+     "$ref": "#/$defs/MigracionConfigPerfilSchema"
     }
-   ]
+   },
+   "additionalProperties": false
   },
   "CreateConfigReenvioSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -49581,230 +49073,41 @@
   "UpdateConfigPerfilSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/UpdateConfigPerfilSchema",
-   "anyOf": [
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "required": [
-      "tipoConfig"
-     ],
-     "additionalProperties": false
+   "type": "object",
+   "properties": {
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria GPE"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "required": [
-      "tipoConfig"
-     ],
-     "additionalProperties": false
+    "nombre": {
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria Wellness"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "required": [
-      "tipoConfig"
-     ],
-     "additionalProperties": false
+    "global": {
+     "type": "boolean"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria ACTIS FING General"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "required": [
-      "tipoConfig"
-     ],
-     "additionalProperties": false
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria ACTIS FING Dimming"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "required": [
-      "tipoConfig"
-     ],
-     "additionalProperties": false
+    "tipoEntidad": {
+     "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
     },
-    {
-     "type": "object",
-     "properties": {
-      "fechaCreacion": {
-       "x-bson": "date",
-       "type": "string"
-      },
-      "nombre": {
-       "type": "string"
-      },
-      "global": {
-       "type": "boolean"
-      },
-      "idCliente": {
-       "x-bson": "objectId",
-       "x-ref": "ClienteSchema",
-       "type": "string"
-      },
-      "tipoEntidad": {
-       "$ref": "#/$defs/TipoEntidadConfigPerfilSchema"
-      },
-      "migracion": {
-       "$ref": "#/$defs/MigracionConfigPerfilSchema"
-      },
-      "tipoConfig": {
-       "type": "string",
-       "const": "Luminaria CitiLight"
-      },
-      "valores": {
-       "x-bson": "mixed"
-      }
-     },
-     "required": [
-      "tipoConfig"
-     ],
-     "additionalProperties": false
+    "tipoConfig": {
+     "type": "string",
+     "const": "Luminaria"
+    },
+    "valores": {
+     "x-bson": "mixed"
+    },
+    "migracion": {
+     "$ref": "#/$defs/MigracionConfigPerfilSchema"
     }
-   ]
+   },
+   "required": [
+    "tipoConfig"
+   ],
+   "additionalProperties": false
   },
   "UpdateConfigReenvioSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
