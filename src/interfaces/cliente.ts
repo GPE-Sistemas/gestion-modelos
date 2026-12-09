@@ -25,8 +25,18 @@ export const TemaClienteSchema = z.object({
 });
 export type ITemaCliente = z.infer<typeof TemaClienteSchema>;
 
+// Credenciales de la nube del fabricante, para mandar comandos a las alarmas.
+// Según `tipo`:
+// - Garnet / Garnet Titanium: usuario y password de HSI.
+// - Hikvision: apikey y apisecret de Hik-Partner.
+// - CityMesh: apikey = Client ID y apisecret = Client Secret de Deitres
+//   (OAuth2 client_credentials). Deitres las entrega por empresa de
+//   monitoreo y habilitan todas sus cuentas: se cargan en el cliente que
+//   representa a esa empresa y las alarmas de sus subclientes las heredan.
 export const CredencialesAlarmaSchema = z.object({
-  tipo: z.enum(['Garnet Titanium', 'Garnet', 'Hikvision']).optional(),
+  tipo: z
+    .enum(['Garnet Titanium', 'Garnet', 'Hikvision', 'CityMesh'])
+    .optional(),
   usuario: z.string().optional(),
   password: z.string().optional(),
   apikey: z.string().optional(),
