@@ -24,6 +24,8 @@ export const FormatosMensajeComunicadorSchema = z.enum([
   // es el IMEI del módulo en idUnicoComunicador: es lo único que viaja en
   // los eventos, el keepalive y los comandos.
   'DX Control',
+  // CityMesh (Deitres): la cuenta va en nroDeSistema y en idUnicoComunicador.
+  'CityMesh',
 ]);
 export type FormatosMensajeComunicador = z.infer<
   typeof FormatosMensajeComunicadorSchema
@@ -40,6 +42,7 @@ export type FormatosMensajeComunicador = z.infer<
 export const ProtocoloComunicadorSchema = z.enum([
   'alarma-irix',
   'avatis',
+  'citymesh',
   'dahua',
   // DX Control: UDP, lo recibe irix-alarmas-go (no existe en el Node).
   'dx-control',

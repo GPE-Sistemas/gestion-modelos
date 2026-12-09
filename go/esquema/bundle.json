@@ -9091,6 +9091,13 @@
      "x-bson": "mixed",
      "$ref": "#/$defs/WalkTestUnicomSchema"
     },
+    "estadoParticiones": {
+     "x-bson": "mixed",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EstadoParticionPanelSchema"
+     }
+    },
     "imagenes": {
      "type": "array",
      "items": {
@@ -19002,7 +19009,8 @@
      "enum": [
       "Garnet Titanium",
       "Garnet",
-      "Hikvision"
+      "Hikvision",
+      "CityMesh"
      ]
     },
     "usuario": {
@@ -21038,6 +21046,13 @@
      "x-bson": "mixed",
      "$ref": "#/$defs/WalkTestUnicomSchema"
     },
+    "estadoParticiones": {
+     "x-bson": "mixed",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EstadoParticionPanelSchema"
+     }
+    },
     "imagenes": {
      "type": "array",
      "items": {
@@ -21259,6 +21274,13 @@
     "ultimoWalkTest": {
      "x-bson": "mixed",
      "$ref": "#/$defs/WalkTestUnicomSchema"
+    },
+    "estadoParticiones": {
+     "x-bson": "mixed",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EstadoParticionPanelSchema"
+     }
     },
     "imagenes": {
      "type": "array",
@@ -24078,6 +24100,50 @@
     "Operativa",
     "Mantenimiento"
    ]
+  },
+  "EstadoParticionPanelSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EstadoParticionPanelSchema",
+   "type": "object",
+   "properties": {
+    "particion": {
+     "type": "number"
+    },
+    "modo": {
+     "$ref": "#/$defs/ModoArmadoPanelSchema"
+    },
+    "disparada": {
+     "type": "boolean"
+    },
+    "zonasArmadas": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "zonasExcluidas": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "zonasAbiertas": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "fechaPanel": {
+     "type": "string"
+    },
+    "fechaConsulta": {
+     "type": "string"
+    },
+    "origen": {
+     "$ref": "#/$defs/OrigenEstadoPanelSchema"
+    }
+   },
+   "additionalProperties": false
   },
   "EstadoPedidoMaterialSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -29621,7 +29687,8 @@
     "Hikvision",
     "Intelbras",
     "UNICOM",
-    "DX Control"
+    "DX Control",
+    "CityMesh"
    ]
   },
   "FranjaHorariaSchema": {
@@ -33751,6 +33818,17 @@
    "additionalProperties": false,
    "x-collection": "modelodispositivos"
   },
+  "ModoArmadoPanelSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ModoArmadoPanelSchema",
+   "type": "string",
+   "enum": [
+    "Total",
+    "Perimetral",
+    "Selectivo",
+    "Desarmado"
+   ]
+  },
   "ModoArmadoUnicomSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ModoArmadoUnicomSchema",
@@ -34987,6 +35065,16 @@
     "ConsultaConfig"
    ]
   },
+  "OrigenEstadoPanelSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/OrigenEstadoPanelSchema",
+   "type": "string",
+   "enum": [
+    "Evento",
+    "Consulta",
+    "Comando"
+   ]
+  },
   "PagadorPorServicioSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/PagadorPorServicioSchema",
@@ -35959,6 +36047,7 @@
    "enum": [
     "alarma-irix",
     "avatis",
+    "citymesh",
     "dahua",
     "dx-control",
     "garnet-titanium",
@@ -49958,6 +50047,13 @@
     "ultimoWalkTest": {
      "x-bson": "mixed",
      "$ref": "#/$defs/WalkTestUnicomSchema"
+    },
+    "estadoParticiones": {
+     "x-bson": "mixed",
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/EstadoParticionPanelSchema"
+     }
     },
     "imagenes": {
      "type": "array",

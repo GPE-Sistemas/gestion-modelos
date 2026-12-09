@@ -25,8 +25,11 @@ export const TemaClienteSchema = z.object({
 });
 export type ITemaCliente = z.infer<typeof TemaClienteSchema>;
 
+// CityMesh: apikey = Client ID y apisecret = Client Secret de Deitres.
 export const CredencialesAlarmaSchema = z.object({
-  tipo: z.enum(['Garnet Titanium', 'Garnet', 'Hikvision']).optional(),
+  tipo: z
+    .enum(['Garnet Titanium', 'Garnet', 'Hikvision', 'CityMesh'])
+    .optional(),
   usuario: z.string().optional(),
   password: z.string().optional(),
   apikey: z.string().optional(),

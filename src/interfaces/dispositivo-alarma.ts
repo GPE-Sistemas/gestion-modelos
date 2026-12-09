@@ -244,6 +244,31 @@ export const UltimoEstadoUnicomSchema = z.object({
 });
 export type IUltimoEstadoUnicom = z.infer<typeof UltimoEstadoUnicomSchema>;
 
+/// Estado por partición informado por el fabricante. No reemplaza `armado[]`.
+export const ModoArmadoPanelSchema = z.enum([
+  'Total',
+  'Perimetral',
+  'Selectivo',
+  'Desarmado',
+]);
+export type ModoArmadoPanel = z.infer<typeof ModoArmadoPanelSchema>;
+
+export const OrigenEstadoPanelSchema = z.enum(['Evento', 'Consulta', 'Comando']);
+export type OrigenEstadoPanel = z.infer<typeof OrigenEstadoPanelSchema>;
+
+export const EstadoParticionPanelSchema = z.object({
+  particion: z.number().optional(),
+  modo: ModoArmadoPanelSchema.optional(),
+  disparada: z.boolean().optional(),
+  zonasArmadas: z.array(z.number()).optional(),
+  zonasExcluidas: z.array(z.number()).optional(),
+  zonasAbiertas: z.array(z.number()).optional(), // impidieron el último armado
+  fechaPanel: z.string().optional(),
+  fechaConsulta: z.string().optional(),
+  origen: OrigenEstadoPanelSchema.optional(),
+});
+export type IEstadoParticionPanel = z.infer<typeof EstadoParticionPanelSchema>;
+
 /// UNICOM: walk test de sensores. Con el diagnóstico encendido (CONFIG,171) el panel
 /// reporta, por cada sensor que se dispara, su entrada REAL de la tabla — `crf` =
 /// código RF (3 bytes) + atributo (1 byte). Es la única forma de verificar que la
@@ -375,6 +400,10 @@ export const DispositivoAlarmaSchema = z
     ultimoWalkTest: WalkTestUnicomSchema.optional().meta({
       'x-bson': 'mixed',
     }),
+    estadoParticiones: z
+      .array(EstadoParticionPanelSchema)
+      .optional()
+      .meta({ 'x-bson': 'mixed' }),
     imagenes: z.array(z.string()).optional(),
     modoDesactivado: ModoDesactivadoSchema.optional().meta({
       'x-bson': 'mixed',
@@ -539,6 +568,7 @@ export interface IDispositivoAlarma {
   ultimoEstadoUnicom?: IUltimoEstadoUnicom;
   // UNICOM: último walk test de sensores (persistido por el gateway).
   ultimoWalkTest?: IWalkTestUnicom;
+  estadoParticiones?: IEstadoParticionPanel[];
   imagenes?: string[];
   modoDesactivado?: IModoDesactivado;
   infoZonas?: IParticionZona[];
