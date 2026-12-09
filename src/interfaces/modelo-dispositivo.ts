@@ -24,14 +24,7 @@ export const FormatosMensajeComunicadorSchema = z.enum([
   // es el IMEI del módulo en idUnicoComunicador: es lo único que viaja en
   // los eventos, el keepalive y los comandos.
   'DX Control',
-  // CityMesh (Deitres): panel propio o comunicador conectado a un panel de
-  // otra marca (Paradox, DSC, …), ambos detrás de la nube de Deitres. Los
-  // eventos llegan por la "Receptora Online" de Deitres (Contact ID con
-  // formato de receptora SurGard); los comandos van a la API REST de Deitres
-  // (OAuth2 client_credentials, credenciales por empresa de monitoreo en
-  // `credencialesAlarmas`, tipo 'CityMesh'). El número de cuenta CityMesh
-  // (4 hexa) va en nroDeSistema para la API, como en las otras nubes, y en
-  // idUnicoComunicador para asociar los eventos de la receptora.
+  // CityMesh (Deitres): la cuenta va en nroDeSistema y en idUnicoComunicador.
   'CityMesh',
 ]);
 export type FormatosMensajeComunicador = z.infer<
@@ -49,8 +42,6 @@ export type FormatosMensajeComunicador = z.infer<
 export const ProtocoloComunicadorSchema = z.enum([
   'alarma-irix',
   'avatis',
-  // CityMesh: la Receptora Online de Deitres reenvía por TCP con formato de
-  // receptora SurGard. Lo recibe irix-alarmas-go.
   'citymesh',
   'dahua',
   // DX Control: UDP, lo recibe irix-alarmas-go (no existe en el Node).

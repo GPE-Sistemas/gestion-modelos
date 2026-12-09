@@ -244,14 +244,7 @@ export const UltimoEstadoUnicomSchema = z.object({
 });
 export type IUltimoEstadoUnicom = z.infer<typeof UltimoEstadoUnicomSchema>;
 
-/// Estado de una partición tal como lo informa el panel o la nube del
-/// fabricante, con la misma forma para cualquier marca. Lo escribe quien
-/// obtiene el dato: la respuesta de un comando o de una consulta de estado, o
-/// un evento recibido. Lo usa CityMesh y es el lugar para las marcas nuevas
-/// que informen algo más que armado/desarmado; UNICOM sigue con sus campos
-/// propios (`estadoArmadoUnicom`, `ultimoEstadoUnicom`).
-/// No reemplaza `armado[]`: ese sigue siendo el estado que lee el resto del
-/// sistema y se mantiene en paralelo.
+/// Estado por partición informado por el fabricante. No reemplaza `armado[]`.
 export const ModoArmadoPanelSchema = z.enum([
   'Total',
   'Perimetral',
@@ -264,16 +257,14 @@ export const OrigenEstadoPanelSchema = z.enum(['Evento', 'Consulta', 'Comando'])
 export type OrigenEstadoPanel = z.infer<typeof OrigenEstadoPanelSchema>;
 
 export const EstadoParticionPanelSchema = z.object({
-  particion: z.number().optional(), // 1..N, como en infoZonas
+  particion: z.number().optional(),
   modo: ModoArmadoPanelSchema.optional(),
-  disparada: z.boolean().optional(), // alarma disparada en este momento
+  disparada: z.boolean().optional(),
   zonasArmadas: z.array(z.number()).optional(),
-  zonasExcluidas: z.array(z.number()).optional(), // excluidas del armado (bypass en el panel)
-  // Zonas abiertas que impidieron el último armado: el panel no arma con
-  // ellas abiertas hasta que se cierran o se excluyen.
-  zonasAbiertas: z.array(z.number()).optional(),
-  fechaPanel: z.string().optional(), // ISO, fecha que informa el fabricante
-  fechaConsulta: z.string().optional(), // ISO, cuándo lo obtuvo IRIX
+  zonasExcluidas: z.array(z.number()).optional(),
+  zonasAbiertas: z.array(z.number()).optional(), // impidieron el último armado
+  fechaPanel: z.string().optional(),
+  fechaConsulta: z.string().optional(),
   origen: OrigenEstadoPanelSchema.optional(),
 });
 export type IEstadoParticionPanel = z.infer<typeof EstadoParticionPanelSchema>;
@@ -409,8 +400,6 @@ export const DispositivoAlarmaSchema = z
     ultimoWalkTest: WalkTestUnicomSchema.optional().meta({
       'x-bson': 'mixed',
     }),
-    // Estado por partición informado por el fabricante, independiente de la
-    // marca (hoy CityMesh). Ver EstadoParticionPanelSchema.
     estadoParticiones: z
       .array(EstadoParticionPanelSchema)
       .optional()
@@ -579,7 +568,6 @@ export interface IDispositivoAlarma {
   ultimoEstadoUnicom?: IUltimoEstadoUnicom;
   // UNICOM: último walk test de sensores (persistido por el gateway).
   ultimoWalkTest?: IWalkTestUnicom;
-  // Estado por partición informado por el fabricante — ver schema.
   estadoParticiones?: IEstadoParticionPanel[];
   imagenes?: string[];
   modoDesactivado?: IModoDesactivado;
