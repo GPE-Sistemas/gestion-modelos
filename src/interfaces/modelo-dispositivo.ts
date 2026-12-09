@@ -29,8 +29,9 @@ export const FormatosMensajeComunicadorSchema = z.enum([
   // eventos llegan por la "Receptora Online" de Deitres (Contact ID con
   // formato de receptora SurGard); los comandos van a la API REST de Deitres
   // (OAuth2 client_credentials, credenciales por empresa de monitoreo en
-  // `credencialesAlarmas`, tipo 'CityMesh'). Su identidad es el número de
-  // cuenta CityMesh (4 hexa) en idUnicoComunicador.
+  // `credencialesAlarmas`, tipo 'CityMesh'). El número de cuenta CityMesh
+  // (4 hexa) va en nroDeSistema para la API, como en las otras nubes, y en
+  // idUnicoComunicador para asociar los eventos de la receptora.
   'CityMesh',
 ]);
 export type FormatosMensajeComunicador = z.infer<
