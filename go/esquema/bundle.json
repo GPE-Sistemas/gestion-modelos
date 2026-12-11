@@ -20336,6 +20336,9 @@
     },
     "cantidadFacturada": {
      "type": "number"
+    },
+    "unidades": {
+     "type": "number"
     }
    },
    "additionalProperties": false
@@ -29794,6 +29797,9 @@
    "properties": {
     "cantidad": {
      "type": "number"
+    },
+    "unidades": {
+     "type": "number"
     }
    },
    "additionalProperties": false
@@ -29819,6 +29825,9 @@
      "$ref": "#/$defs/GastoHijoCategoriaSchema"
     },
     "camaras": {
+     "$ref": "#/$defs/GastoHijoCategoriaSchema"
+    },
+    "luminarias": {
      "$ref": "#/$defs/GastoHijoCategoriaSchema"
     }
    },
@@ -42165,6 +42174,9 @@
      "$ref": "#/$defs/DetalleGastoCategoriaSchema"
     },
     "camaras": {
+     "$ref": "#/$defs/DetalleGastoCategoriaSchema"
+    },
+    "luminarias": {
      "$ref": "#/$defs/DetalleGastoCategoriaSchema"
     },
     "total": {
