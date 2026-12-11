@@ -293,6 +293,12 @@ export type IModuloVehiculos = z.infer<typeof ModuloVehiculosSchema>;
 
 export const ModuloEventosTecnicosSchema = z.object({
   activo: z.boolean().optional(),
+  /** Distancia máxima, en metros, entre el técnico y el equipo (luminaria o
+   *  puesta, sirena, domicilio de la alarma) para poder poner un servicio
+   *  técnico 'En Atención'. Vale la del cliente del servicio técnico o la del
+   *  ancestro más cercano que la tenga; si nadie la define, 15 m. Sólo la
+   *  cambia un usuario de cliente nivel 0. */
+  distanciaMaximaIntervencion: z.number().optional(),
 });
 export type IModuloEventosTecnicos = z.infer<
   typeof ModuloEventosTecnicosSchema

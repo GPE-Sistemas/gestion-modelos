@@ -18083,6 +18083,20 @@
      "x-bson": "date",
      "type": "string"
     },
+    "ubicacionTecnico": {
+     "x-bson": "mixed",
+     "$ref": "#/$defs/UbicacionTecnicoSchema"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "sinConexion": {
+     "type": "boolean"
+    },
+    "fechaRegistroLocal": {
+     "x-bson": "date",
+     "type": "string"
+    },
     "idsEventos": {
      "x-bson": "objectId",
      "x-ref": "EventoGenericoSchema",
@@ -34225,6 +34239,9 @@
    "properties": {
     "activo": {
      "type": "boolean"
+    },
+    "distanciaMaximaIntervencion": {
+     "type": "number"
     }
    },
    "additionalProperties": false
@@ -46120,6 +46137,20 @@
      "x-bson": "date",
      "type": "string"
     },
+    "ubicacionTecnico": {
+     "x-bson": "mixed",
+     "$ref": "#/$defs/UbicacionTecnicoSchema"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "sinConexion": {
+     "type": "boolean"
+    },
+    "fechaRegistroLocal": {
+     "x-bson": "date",
+     "type": "string"
+    },
     "idsEventos": {
      "x-bson": "objectId",
      "x-ref": "EventoGenericoSchema",
@@ -47499,6 +47530,35 @@
     }
    ],
    "x-collection": "ubicacions"
+  },
+  "UbicacionTecnicoSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UbicacionTecnicoSchema",
+   "type": "object",
+   "properties": {
+    "coordenadas": {
+     "$ref": "#/$defs/GeoJSONPointSchema"
+    },
+    "precision": {
+     "type": "number"
+    },
+    "fecha": {
+     "type": "string"
+    },
+    "simulada": {
+     "type": "boolean"
+    },
+    "distancia": {
+     "type": "number"
+    },
+    "distanciaMaxima": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "coordenadas"
+   ],
+   "additionalProperties": false
   },
   "UltimaConexionSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -58936,6 +58996,20 @@
      "$ref": "#/$defs/EstadoEventoTecnicoSchema"
     },
     "esperaHasta": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "ubicacionTecnico": {
+     "x-bson": "mixed",
+     "$ref": "#/$defs/UbicacionTecnicoSchema"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "sinConexion": {
+     "type": "boolean"
+    },
+    "fechaRegistroLocal": {
      "x-bson": "date",
      "type": "string"
     },
