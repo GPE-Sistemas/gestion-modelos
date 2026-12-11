@@ -329,6 +329,10 @@ export type IRendimientoCombustibleVehiculo = z.infer<
 export const DetalleGastoCategoriaSchema = z.object({
   cantidadTotal: z.number().optional(), // dispositivos totales del cliente (ej. 100)
   cantidadFacturada: z.number().optional(), // los considerados/activos en el período (ej. 10)
+  // Sólo cámaras: cada cámara cuenta 1 y una más por cada 4 canales superados
+  // (1-4 canales = 1, 5-8 = 2, 9-12 = 3). `cantidadFacturada` sigue siendo la
+  // cantidad de cámaras, que es lo que lee la vista Gastos.
+  unidades: z.number().optional(),
 });
 export type IDetalleGastoCategoria = z.infer<
   typeof DetalleGastoCategoriaSchema
@@ -337,6 +341,7 @@ export type IDetalleGastoCategoria = z.infer<
 /** Cantidad de dispositivos facturados de una categoría para un hijo. */
 export const GastoHijoCategoriaSchema = z.object({
   cantidad: z.number().optional(), // dispositivos facturados del hijo
+  unidades: z.number().optional(), // sólo cámaras, mismo criterio que en DetalleGastoCategoria
 });
 export type IGastoHijoCategoria = z.infer<typeof GastoHijoCategoriaSchema>;
 
@@ -349,6 +354,8 @@ export const GastoHijoResumenSchema = z.object({
   trackers: GastoHijoCategoriaSchema.optional(),
   alarmas: GastoHijoCategoriaSchema.optional(),
   camaras: GastoHijoCategoriaSchema.optional(),
+  // Luminarias que reportaron en el mes. No entra en `total`.
+  luminarias: GastoHijoCategoriaSchema.optional(),
 });
 export type IGastoHijoResumen = z.infer<typeof GastoHijoResumenSchema>;
 
@@ -356,7 +363,10 @@ export const ResumenGastosClienteSchema = z.object({
   trackers: DetalleGastoCategoriaSchema.optional(),
   alarmas: DetalleGastoCategoriaSchema.optional(),
   camaras: DetalleGastoCategoriaSchema.optional(),
-  total: z.number().optional(), // suma de cantidadFacturada de las 3 categorías (dispositivos)
+  // Luminarias que reportaron en el mes. No entra en `total`, que la vista
+  // Gastos muestra tal cual.
+  luminarias: DetalleGastoCategoriaSchema.optional(),
+  total: z.number().optional(), // suma de cantidadFacturada de trackers, alarmas y cámaras (dispositivos)
   /** Desglose por hijo directo (no bonificado, no raíz independiente). */
   hijos: z.array(GastoHijoResumenSchema).optional(),
 });
