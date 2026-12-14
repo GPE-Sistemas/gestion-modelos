@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ClienteSchema } from './cliente';
+import { OperacionEquipoLuminariaSchema } from './evento-generico';
 
 export const TipoListadoCategoriaSchema = z.enum([
   //PARA TIPOS DE EVENTOS
@@ -20,6 +21,9 @@ export const TipoListadoCategoriaSchema = z.enum([
   'Evento-Tecnico-Sirena',
   'Evento-Tecnico-Gateway',
   'Evento-Tecnico-Activo',
+  //PARA EL RETIRO DE EQUIPOS DE LUMINARIAS (menús del técnico)
+  'Falla-Luminaria',
+  'Causa-Falla-Luminaria',
 ]);
 export type ITipoListadoCategoria = z.infer<typeof TipoListadoCategoriaSchema>;
 
@@ -39,6 +43,9 @@ export const ListadoCategoriaSchema = z
       .meta({ 'x-bson': 'objectId', 'x-ref': 'ClienteSchema' }),
     default: z.boolean().optional(),
     global: z.boolean().optional(),
+    // Sólo 'Evento-Tecnico-Luminaria': operaciones que se esperan para esta
+    // categoría. Sugieren, no restringen: el técnico ve la esperada primero.
+    operacionesEsperadas: z.array(OperacionEquipoLuminariaSchema).optional(),
     //Populate
     cliente: ClienteSchema.optional().meta({
       'x-populate': {

@@ -34,6 +34,9 @@ export const PuestaSchema = z
     // castea ni inicializa esos paths.
     ubicacion: GeoJSONPointSchema.optional().meta({ 'x-bson': 'mixed' }),
     direccion: z.string().optional(),
+    // Cantidad de brazos (posiciones para montar luminarias), ocupados o no.
+    // Sin cargar = 0: el técnico no puede instalar hasta que se cargue.
+    capacidad: z.number().int().min(0).optional(),
 
     idsGrupos: z
       .array(z.string())
@@ -107,6 +110,7 @@ export interface IPuesta {
   identificacion?: string;
   ubicacion?: IGeoJSONPoint;
   direccion?: string;
+  capacidad?: number;
   idsGrupos?: string[];
   idsPerfilConfig?: string[];
   // Virtuals

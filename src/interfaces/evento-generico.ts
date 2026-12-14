@@ -11,6 +11,7 @@ import type { IConfigEventoUsuario } from './config-evento-usuario';
 import { SonidoEventoSchema } from './categoria-evento';
 import type { IUsuario } from './usuario';
 import type { ILuminaria } from './luminaria';
+import type { IPuesta } from './puesta';
 import { BotonBluetoothSchema, IBotonBluetooth } from './boton-bluetooth';
 import type { IReporteGenerico } from './reporte-generico';
 import type { IDestinatarioAsistencia } from './destinatario-asistencia';
@@ -344,6 +345,9 @@ export const OperacionEquipoLuminariaSchema = z.enum([
   'Retiro de nodo', // la luminaria queda en la puesta sin nodo
   'Retiro de luminaria',
   'Retiro de luminaria y nodo',
+  'Instalación de luminaria', // en un brazo libre de la puesta, sin nodo
+  'Instalación de nodo', // en una luminaria que no tiene nodo
+  'Instalación de luminaria y nodo', // en un brazo libre de la puesta
 ]);
 export type OperacionEquipoLuminaria = z.infer<
   typeof OperacionEquipoLuminariaSchema
@@ -361,6 +365,30 @@ export const CambioEntidadPropuestoSchema = z.object({
   idLuminariaNueva: z.string().optional(), // de la caja del técnico
   idNodoNuevo: z.string().optional(), // de la caja del técnico
   idNodoAnterior: z.string().optional(), // nodo que tenía la luminaria al proponer
+  // Luminaria sobre la que se opera. Sin este campo, la del ST (idEntidad).
+  // En 'Instalación de luminaria' y 'Instalación de luminaria y nodo' no va:
+  // la que entra es idLuminariaNueva.
+  idLuminaria: z.string().optional(),
+  // Retiro de una luminaria que físicamente no está (pudo ser robada): sale
+  // de la puesta pero no vuelve a la caja del técnico.
+  faltante: z.boolean().optional(),
+  // Lo que se saca no tenía QR: se toma lo registrado en la puesta.
+  luminariaRetiradaSinQr: z.boolean().optional(),
+  nodoRetiradoSinQr: z.boolean().optional(),
+  // Sin QR y sin registro en la puesta: código desconocido, lo regulariza
+  // administración.
+  luminariaRetiradaDesconocida: z.boolean().optional(),
+  nodoRetiradoDesconocido: z.boolean().optional(),
+  // Lo que se escaneó al sacar cuando no coincide con lo registrado (puede
+  // figurar en otra puesta): se registra el retiro de los dos.
+  idLuminariaRetiradaEscaneada: z.string().optional(),
+  idNodoRetiradoEscaneado: z.string().optional(),
+  // El técnico siguió aunque el equipo figuraba en otra puesta: esa puesta
+  // queda con un ST «Relevar luminaria/nodo» y se avisa al encargado.
+  confirmaOtraPuesta: z.boolean().optional(),
+  // De las listas 'Falla-Luminaria' y 'Causa-Falla-Luminaria'.
+  tipoFalla: z.string().optional(),
+  causaFalla: z.string().optional(),
   aplicado: z.boolean().optional(), // false hasta que administración aprueba
   fechaAplicado: z.string().optional(),
 });
@@ -375,12 +403,37 @@ export const DetallesTecnicosSchema = z.object({
   idTecnicoAsignado: z.string().optional(),
   fechaDisponibleParaTratar: z.string().optional(),
   cambioEntidadPropuesto: CambioEntidadPropuestoSchema.optional(),
+  // Varias operaciones en la misma atención. Si está, manda sobre
+  // cambioEntidadPropuesto (que queda para la app anterior).
+  cambiosPropuestos: z.array(CambioEntidadPropuestoSchema).optional(),
+  // ST de luminaria de un cliente con puestas: la puesta que se atiende.
+  idPuesta: z.string().optional(),
+  // Lo realizado no coincide con las operaciones esperadas de la categoría.
+  motivoDiferencia: z.string().optional(),
+  // Luminarias en la puesta que no figuran en el sistema: las da de alta
+  // administración.
+  luminariasNoRegistradas: z
+    .array(
+      z.object({
+        identificacion: z.string().optional(), // del QR, si tiene
+        comentario: z.string().optional(),
+      }),
+    )
+    .optional(),
 
   // Populate opcional. El `localField` va RELATIVO al sub-documento, igual que
   // en VehiculoSchema (activo.ts): el path absoluto que resuelve el motor es
   // `detallesTecnicos.idTecnicoAsignado`. `detallesTecnicos` es Mixed, pero un
   // Mixed apaga el casteo, no los virtuals — el schema legacy los declara con
   // schema.virtual() aparte del @Prop.
+  puesta: z.custom<IPuesta>().optional().meta({
+    'x-populate': {
+      ref: 'PuestaSchema',
+      localField: 'idPuesta',
+      foreignField: '_id',
+      justOne: true,
+    },
+  }),
   tecnico: z.custom<IUsuario>().optional().meta({
     'x-populate': {
       ref: 'UsuarioSchema',
@@ -852,7 +905,7 @@ export type IEventoGenericoCache = Omit<
   | 'gateway'
 > & {
   // Sobrescribir detallesTecnicos sin populates
-  detallesTecnicos?: Omit<DetallesTecnicos, 'tecnico'>;
+  detallesTecnicos?: Omit<DetallesTecnicos, 'tecnico' | 'puesta'>;
   // Sobrescribir detallesMedicos sin populates
   detallesEmergencias?: Omit<
     DetallesEmergencias,
