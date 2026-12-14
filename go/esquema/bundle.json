@@ -1830,6 +1830,18 @@
     "idEntidadNueva": {
      "type": "string"
     },
+    "operacion": {
+     "$ref": "#/$defs/OperacionEquipoLuminariaSchema"
+    },
+    "idLuminariaNueva": {
+     "type": "string"
+    },
+    "idNodoNuevo": {
+     "type": "string"
+    },
+    "idNodoAnterior": {
+     "type": "string"
+    },
     "aplicado": {
      "type": "boolean"
     },
@@ -35067,6 +35079,19 @@
     }
    },
    "additionalProperties": false
+  },
+  "OperacionEquipoLuminariaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/OperacionEquipoLuminariaSchema",
+   "type": "string",
+   "enum": [
+    "Cambio de nodo",
+    "Cambio de luminaria",
+    "Cambio de luminaria y nodo",
+    "Retiro de nodo",
+    "Retiro de luminaria",
+    "Retiro de luminaria y nodo"
+   ]
   },
   "OperadorSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",

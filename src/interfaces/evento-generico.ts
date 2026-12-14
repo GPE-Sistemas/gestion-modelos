@@ -334,13 +334,33 @@ export type IValoresEventoEmergencia = z.infer<typeof ValoresEventoEmergenciaSch
  *  DETALLES (sub-objetos con populates)
  * ────────────────────────────────────────────────*/
 
+/** Operaciones del técnico sobre los equipos de una luminaria (la del ST).
+ *  Lo que sale (luminaria o nodo) vuelve a la caja del técnico; en «Retiro de
+ *  luminaria» el nodo queda libre, sin luminaria y sin caja. */
+export const OperacionEquipoLuminariaSchema = z.enum([
+  'Cambio de nodo',
+  'Cambio de luminaria', // entra otra luminaria; el nodo pasa a la nueva
+  'Cambio de luminaria y nodo',
+  'Retiro de nodo', // la luminaria queda en la puesta sin nodo
+  'Retiro de luminaria',
+  'Retiro de luminaria y nodo',
+]);
+export type OperacionEquipoLuminaria = z.infer<
+  typeof OperacionEquipoLuminariaSchema
+>;
+
 /** Cambio de entidad propuesto por el técnico durante la atención de un servicio
  *  técnico. Ej: cambio de nodo de una luminaria. Se aplica recién cuando
  *  administración aprueba (finaliza) el evento. */
 export const CambioEntidadPropuestoSchema = z.object({
   tipoEntidad: z.custom<IEntidades>().optional(),
   idEntidadAnterior: z.string().optional(),
-  idEntidadNueva: z.string().optional(),
+  idEntidadNueva: z.string().optional(), // 'Cambio de nodo': el nodo nuevo (igual que idNodoNuevo)
+  // Sin operacion = 'Cambio de nodo' (propuestas anteriores a las operaciones).
+  operacion: OperacionEquipoLuminariaSchema.optional(),
+  idLuminariaNueva: z.string().optional(), // de la caja del técnico
+  idNodoNuevo: z.string().optional(), // de la caja del técnico
+  idNodoAnterior: z.string().optional(), // nodo que tenía la luminaria al proponer
   aplicado: z.boolean().optional(), // false hasta que administración aprueba
   fechaAplicado: z.string().optional(),
 });
