@@ -35,7 +35,7 @@ export const PuestaSchema = z
     ubicacion: GeoJSONPointSchema.optional().meta({ 'x-bson': 'mixed' }),
     direccion: z.string().optional(),
     // Cantidad de brazos (posiciones para montar luminarias), ocupados o no.
-    // Sin cargar = 0: el técnico no puede instalar hasta que se cargue.
+    // Sin cargar no hay límite para instalar; cargada (incluido 0) se controla.
     capacidad: z.number().int().min(0).optional(),
 
     idsGrupos: z

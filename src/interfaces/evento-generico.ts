@@ -369,9 +369,18 @@ export const CambioEntidadPropuestoSchema = z.object({
   // En 'Instalación de luminaria' y 'Instalación de luminaria y nodo' no va:
   // la que entra es idLuminariaNueva.
   idLuminaria: z.string().optional(),
-  // Retiro de una luminaria que físicamente no está (pudo ser robada): sale
-  // de la puesta pero no vuelve a la caja del técnico.
+  // La luminaria que sale físicamente no está (pudo ser robada): sale de la
+  // puesta pero no vuelve a la caja del técnico. Vale para el retiro y para
+  // el cambio de luminaria (entra la nueva en su lugar).
   faltante: z.boolean().optional(),
+  // El nodo que sale físicamente no está: sale de la luminaria (idLuminaria)
+  // y no vuelve a la caja del técnico.
+  nodoFaltante: z.boolean().optional(),
+  // Código leído (identificación / DevEUI) de lo que se saca cuando no figura
+  // en el sistema: acompaña a luminariaRetiradaDesconocida /
+  // nodoRetiradoDesconocido para que administración lo regularice.
+  codigoLuminariaRetirada: z.string().optional(),
+  codigoNodoRetirado: z.string().optional(),
   // Lo que se saca no tenía QR: se toma lo registrado en la puesta.
   luminariaRetiradaSinQr: z.boolean().optional(),
   nodoRetiradoSinQr: z.boolean().optional(),
