@@ -4459,6 +4459,9 @@
     "moduloAlertasSeguridad": {
      "$ref": "#/$defs/ModuloAlertasSeguridadSchema"
     },
+    "moduloAsistente": {
+     "$ref": "#/$defs/ModuloAsistenteSchema"
+    },
     "idsClientesQuePuedenAtenderEventos": {
      "type": "array",
      "items": {
@@ -34240,6 +34243,17 @@
      "type": "boolean"
     },
     "crearAlertas": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ModuloAsistenteSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ModuloAsistenteSchema",
+   "type": "object",
+   "properties": {
+    "activo": {
      "type": "boolean"
     }
    },
