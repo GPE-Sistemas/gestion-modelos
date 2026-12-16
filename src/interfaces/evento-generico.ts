@@ -400,6 +400,12 @@ export const CambioEntidadPropuestoSchema = z.object({
   causaFalla: z.string().optional(),
   aplicado: z.boolean().optional(), // false hasta que administración aprueba
   fechaAplicado: z.string().optional(),
+  // Decisión de administración al finalizar, operación por operación. Sin
+  // cargar = se acepta (como antes). false = rechazada: no se aplica y se crea
+  // un ST «Relevar luminaria» (idRelevamiento) para verificar en el lugar.
+  aprobada: z.boolean().optional(),
+  motivoRechazo: z.string().optional(), // obligatorio si aprobada es false
+  idRelevamiento: z.string().optional(),
 });
 export type CambioEntidadPropuesto = z.infer<
   typeof CambioEntidadPropuestoSchema
