@@ -309,6 +309,15 @@ export const ModuloLogsSchema = z.object({
 });
 export type IModuloLogs = z.infer<typeof ModuloLogsSchema>;
 
+/** Chirix, el asistente de IRIX. Lo usan los usuarios cuyo permiso es de un
+ *  cliente con `activo` (o de nivel 0, siempre). Es por cliente, sin herencia:
+ *  activarlo en un cliente no lo activa en sus dependencias. Sólo lo cambia un
+ *  usuario de nivel 0 (cada pregunta consume tokens de Anthropic que paga GPE). */
+export const ModuloAsistenteSchema = z.object({
+  activo: z.boolean().optional(),
+});
+export type IModuloAsistente = z.infer<typeof ModuloAsistenteSchema>;
+
 export const LayerMapaPersonalizadoSchema = z.object({
   nombre: z.string().optional(),
   url: z.string().optional(),
@@ -374,6 +383,7 @@ export const ConfigClienteSchema = z.object({
   moduloTwilio: ModuloTwilioSchema.optional(),
   moduloSirenas: ModuloSirenasSchema.optional(),
   moduloAlertasSeguridad: ModuloAlertasSeguridadSchema.optional(),
+  moduloAsistente: ModuloAsistenteSchema.optional(),
   idsClientesQuePuedenAtenderEventos: z.array(z.string()).optional(),
   idsClientesQuePuedenAtenderEventosTecnicos: z.array(z.string()).optional(),
   configHorarioAtencion: ConfigHorarioSchema.optional(),
