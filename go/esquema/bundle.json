@@ -1889,6 +1889,15 @@
     },
     "fechaAplicado": {
      "type": "string"
+    },
+    "aprobada": {
+     "type": "boolean"
+    },
+    "motivoRechazo": {
+     "type": "string"
+    },
+    "idRelevamiento": {
+     "type": "string"
     }
    },
    "additionalProperties": false
