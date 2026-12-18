@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { EntidadesSchema } from './asignacion';
+import type { ICustodio } from './custodio';
 import { ClienteSchema } from './cliente';
+import type { IUsuario } from './usuario';
 
 /**
  * Enums y constantes del módulo de Stock, juntos en un solo archivo: cambiar
@@ -157,7 +159,7 @@ export const OperacionStockSchema = z
       .optional()
       .meta({ 'x-bson': 'date' }),
     referencia: ReferenciaStockSchema.optional(),
-    lineas: z.array(LineaOperacionStockSchema),
+    lineas: z.array(LineaOperacionStockSchema).min(1),
     nota: z.string().optional(),
     imagenes: z.array(z.string()).optional(),
     firma: FirmaOperacionStockSchema.optional(),
@@ -188,6 +190,22 @@ export const OperacionStockSchema = z
         justOne: false,
       },
     }),
+    custodio: z.custom<ICustodio>().optional().meta({
+      'x-populate': {
+        ref: 'CustodioSchema',
+        localField: 'idCustodio',
+        foreignField: '_id',
+        justOne: true,
+      },
+    }),
+    usuarioActor: z.custom<IUsuario>().optional().meta({
+      'x-populate': {
+        ref: 'UsuarioSchema',
+        localField: 'idUsuarioActor',
+        foreignField: '_id',
+        justOne: true,
+      },
+    }),
   })
   .meta({ 'x-collection': 'operacionstocks' });
 export type IOperacionStock = z.infer<typeof OperacionStockSchema>;
@@ -197,16 +215,14 @@ export const CreateOperacionStockSchema = OperacionStockSchema.omit({
   fechaCreacion: true,
   cliente: true,
   ancestros: true,
+  custodio: true,
+  usuarioActor: true,
 });
 export type ICreateOperacionStock = z.infer<typeof CreateOperacionStockSchema>;
 
-// Sólo `estado` (y la nota) cambian después de registrada.
-export const UpdateOperacionStockSchema = OperacionStockSchema.omit({
-  _id: true,
-  fechaCreacion: true,
-  idCliente: true,
-  idsAncestros: true,
-  cliente: true,
-  ancestros: true,
+// La operación es inmutable: después de registrada sólo cambian `estado` y `nota`.
+export const UpdateOperacionStockSchema = OperacionStockSchema.pick({
+  estado: true,
+  nota: true,
 }).partial();
 export type IUpdateOperacionStock = z.infer<typeof UpdateOperacionStockSchema>;

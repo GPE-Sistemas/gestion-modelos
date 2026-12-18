@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { EntidadesSchema } from './asignacion';
 import { ClienteSchema } from './cliente';
+import type { IArticulo } from './articulo';
 import { LugarStockSchema } from './operacion-stock';
 
 /**
@@ -52,6 +53,14 @@ export const SaldoStockSchema = z
         justOne: false,
       },
     }),
+    articulo: z.custom<IArticulo>().optional().meta({
+      'x-populate': {
+        ref: 'ArticuloSchema',
+        localField: 'idArticulo',
+        foreignField: '_id',
+        justOne: true,
+      },
+    }),
   })
   .meta({ 'x-collection': 'saldostocks' });
 export type ISaldoStock = z.infer<typeof SaldoStockSchema>;
@@ -60,6 +69,7 @@ export const CreateSaldoStockSchema = SaldoStockSchema.omit({
   _id: true,
   cliente: true,
   ancestros: true,
+  articulo: true,
 });
 export type ICreateSaldoStock = z.infer<typeof CreateSaldoStockSchema>;
 
@@ -69,5 +79,6 @@ export const UpdateSaldoStockSchema = SaldoStockSchema.omit({
   idsAncestros: true,
   cliente: true,
   ancestros: true,
+  articulo: true,
 }).partial();
 export type IUpdateSaldoStock = z.infer<typeof UpdateSaldoStockSchema>;

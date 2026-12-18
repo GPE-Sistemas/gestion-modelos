@@ -14771,6 +14771,7 @@
      "$ref": "#/$defs/ReferenciaStockSchema"
     },
     "lineas": {
+     "minItems": 1,
      "type": "array",
      "items": {
       "$ref": "#/$defs/LineaOperacionStockSchema"
@@ -35892,6 +35893,7 @@
      "$ref": "#/$defs/ReferenciaStockSchema"
     },
     "lineas": {
+     "minItems": 1,
      "type": "array",
      "items": {
       "$ref": "#/$defs/LineaOperacionStockSchema"
@@ -35945,6 +35947,22 @@
      "type": "array",
      "items": {
       "$ref": "#/$defs/ClienteSchema"
+     }
+    },
+    "custodio": {
+     "x-populate": {
+      "ref": "CustodioSchema",
+      "localField": "idCustodio",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    },
+    "usuarioActor": {
+     "x-populate": {
+      "ref": "UsuarioSchema",
+      "localField": "idUsuarioActor",
+      "foreignField": "_id",
+      "justOne": true
      }
     }
    },
@@ -43565,6 +43583,14 @@
      "type": "array",
      "items": {
       "$ref": "#/$defs/ClienteSchema"
+     }
+    },
+    "articulo": {
+     "x-populate": {
+      "ref": "ArticuloSchema",
+      "localField": "idArticulo",
+      "foreignField": "_id",
+      "justOne": true
      }
     }
    },
@@ -56631,57 +56657,10 @@
    "$id": "#/$defs/UpdateOperacionStockSchema",
    "type": "object",
    "properties": {
-    "tipo": {
-     "$ref": "#/$defs/TipoOperacionStockSchema"
-    },
     "estado": {
      "$ref": "#/$defs/EstadoOperacionStockSchema"
     },
-    "fecha": {
-     "type": "string",
-     "x-bson": "date"
-    },
-    "idCustodio": {
-     "x-bson": "objectId",
-     "x-ref": "CustodioSchema",
-     "type": "string"
-    },
-    "fechaDevolucionEsperada": {
-     "x-bson": "date",
-     "type": "string"
-    },
-    "referencia": {
-     "$ref": "#/$defs/ReferenciaStockSchema"
-    },
-    "lineas": {
-     "type": "array",
-     "items": {
-      "$ref": "#/$defs/LineaOperacionStockSchema"
-     }
-    },
     "nota": {
-     "type": "string"
-    },
-    "imagenes": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
-    },
-    "firma": {
-     "$ref": "#/$defs/FirmaOperacionStockSchema"
-    },
-    "idOperacionRevertida": {
-     "x-bson": "objectId",
-     "x-ref": "OperacionStockSchema",
-     "type": "string"
-    },
-    "idOperacionCliente": {
-     "type": "string"
-    },
-    "idUsuarioActor": {
-     "x-bson": "objectId",
-     "x-ref": "UsuarioSchema",
      "type": "string"
     }
    },
