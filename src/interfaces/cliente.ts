@@ -318,6 +318,13 @@ export const ModuloAsistenteSchema = z.object({
 });
 export type IModuloAsistente = z.infer<typeof ModuloAsistenteSchema>;
 
+/** Módulo de Stock de IRIX (no existe en FARO). Por cliente: cada cliente
+ *  administra su propio stock; sin `activo` la API de stock responde 403. */
+export const ModuloStockSchema = z.object({
+  activo: z.boolean().optional(),
+});
+export type IModuloStock = z.infer<typeof ModuloStockSchema>;
+
 export const LayerMapaPersonalizadoSchema = z.object({
   nombre: z.string().optional(),
   url: z.string().optional(),
@@ -384,6 +391,7 @@ export const ConfigClienteSchema = z.object({
   moduloSirenas: ModuloSirenasSchema.optional(),
   moduloAlertasSeguridad: ModuloAlertasSeguridadSchema.optional(),
   moduloAsistente: ModuloAsistenteSchema.optional(),
+  moduloStock: ModuloStockSchema.optional(),
   idsClientesQuePuedenAtenderEventos: z.array(z.string()).optional(),
   idsClientesQuePuedenAtenderEventosTecnicos: z.array(z.string()).optional(),
   configHorarioAtencion: ConfigHorarioSchema.optional(),

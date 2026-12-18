@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { IEntidades } from './asignacion';
 import { ClienteSchema } from './cliente';
 import type { IDispositivoLorawan } from './dispositivo-lorawan';
+import type { IArticulo } from './articulo';
 import type { IEventoGenerico } from './evento-generico';
 import { UsuarioSchema } from './usuario';
 
@@ -65,8 +66,11 @@ export const MaterialServicioTecnicoSchema = z
     // con nombre distinto al path), no en el lugar de idEntidad.
     idEntidad: z.string().optional().meta({ 'x-bson': 'objectId' }),
     tipoEntidad: z.custom<IEntidades>().optional(),
-    /** Reservado para stock futuro: vínculo a artículo de inventario. No usar aún. */
-    idArticulo: z.string().optional().meta({ 'x-bson': 'objectId' }),
+    /** Artículo del catálogo de stock (`articulos`) que se pide o se usa. */
+    idArticulo: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ArticuloSchema' }),
     fechaCreacion: z.string().optional().meta({ 'x-bson': 'date' }),
     // Populate
     cliente: ClienteSchema.optional().meta({
@@ -101,6 +105,14 @@ export const MaterialServicioTecnicoSchema = z
         justOne: true,
       },
     }),
+    articulo: z.custom<IArticulo>().optional().meta({
+      'x-populate': {
+        ref: 'ArticuloSchema',
+        localField: 'idArticulo',
+        foreignField: '_id',
+        justOne: true,
+      },
+    }),
     // populate de idEntidad cuando tipoEntidad === 'Dispositivo Lorawan'
     dispositivoLorawan: z.custom<IDispositivoLorawan>().optional().meta({
       'x-populate': {
@@ -124,6 +136,7 @@ export const CreateMaterialServicioTecnicoSchema =
     evento: true,
     usuario: true,
     dispositivoLorawan: true,
+    articulo: true,
     fechaCreacion: true,
   });
 export type ICreateMaterialServicioTecnico = z.infer<
@@ -138,6 +151,7 @@ export const UpdateMaterialServicioTecnicoSchema =
     evento: true,
     usuario: true,
     dispositivoLorawan: true,
+    articulo: true,
     fechaCreacion: true,
   });
 export type IUpdateMaterialServicioTecnico = z.infer<

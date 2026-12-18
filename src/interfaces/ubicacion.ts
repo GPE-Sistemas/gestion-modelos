@@ -17,6 +17,7 @@ export const CategoriaUbicacionSchema = z.enum([
   'Vehiculos',
   'Luminarias',
   'Alarmas',
+  'Depósito',
 ]);
 // Discriminante de la union IUbicacion: DEBE ser un type alias de literales
 // plano, NO z.infer<typeof CategoriaUbicacionSchema>. TS no reconoce el tipo
@@ -33,7 +34,8 @@ export type ICategoriaUbicacion =
   | 'Destino Emergencia'
   | 'Vehiculos'
   | 'Luminarias'
-  | 'Alarmas';
+  | 'Alarmas'
+  | 'Depósito';
 
 /* ────────────────────────────────────────────────
  *  VALORES POR CATEGORÍA
@@ -80,6 +82,19 @@ export const ValoresUbicacionAlarmasSchema = z.object({});
 
 export interface IValoresUbicacionAlarmas {}
 
+// Depósito del módulo de Stock. `idPadre` arma el árbol de depósitos y queda
+// como string: `valores` es mixed, no se castea a ObjectId.
+export const ValoresUbicacionDepositoSchema = z.object({
+  idPadre: z.string().optional(),
+  codigo: z.string().optional(),
+  activo: z.boolean().optional(),
+});
+export interface IValoresUbicacionDeposito {
+  idPadre?: string;
+  codigo?: string;
+  activo?: boolean;
+}
+
 export const ValoresUbicacionCentroAtencionSchema = z.object({
   telefono: z.string().optional(),
   email: z.string().optional(),
@@ -122,6 +137,7 @@ export type MapaValoresUbicacion = {
   Vehiculos: IValoresUbicacionVehiculos;
   Luminarias: IValoresUbicacionLuminarias;
   Alarmas: IValoresUbicacionAlarmas;
+  Depósito: IValoresUbicacionDeposito;
 };
 
 /* ────────────────────────────────────────────────
@@ -248,6 +264,13 @@ const VarianteUbicacionAlarmas = UbicacionCamposSchema.extend({
   }),
 });
 
+const VarianteUbicacionDeposito = UbicacionCamposSchema.extend({
+  categoria: z.literal('Depósito').optional(),
+  valores: ValoresUbicacionDepositoSchema.optional().meta({
+    'x-bson': 'mixed',
+  }),
+});
+
 /* ────────────────────────────────────────────────
  *  TIPO DISCRIMINADO - READ
  * ────────────────────────────────────────────────*/
@@ -263,6 +286,7 @@ export const UbicacionSchema = z
     VarianteUbicacionVehiculos,
     VarianteUbicacionLuminarias,
     VarianteUbicacionAlarmas,
+    VarianteUbicacionDeposito,
   ])
   .meta({ 'x-collection': 'ubicacions' });
 
@@ -279,7 +303,8 @@ export type IUbicacion =
   | IUbicacionBase<'Destino Emergencia'>
   | IUbicacionBase<'Vehiculos'>
   | IUbicacionBase<'Luminarias'>
-  | IUbicacionBase<'Alarmas'>;
+  | IUbicacionBase<'Alarmas'>
+  | IUbicacionBase<'Depósito'>;
 
 /* ────────────────────────────────────────────────
  *  CREATE / UPDATE
@@ -301,6 +326,7 @@ export const CreateUbicacionSchema = z.union([
   VarianteUbicacionVehiculos.omit(camposOmitidos),
   VarianteUbicacionLuminarias.omit(camposOmitidos),
   VarianteUbicacionAlarmas.omit(camposOmitidos),
+  VarianteUbicacionDeposito.omit(camposOmitidos),
 ]);
 
 type Omitir = '_id' | 'cliente' | 'ancestros';
@@ -314,7 +340,8 @@ export type ICreateUbicacion =
   | Omit<IUbicacionBase<'Destino Emergencia'>, Omitir>
   | Omit<IUbicacionBase<'Vehiculos'>, Omitir>
   | Omit<IUbicacionBase<'Luminarias'>, Omitir>
-  | Omit<IUbicacionBase<'Alarmas'>, Omitir>;
+  | Omit<IUbicacionBase<'Alarmas'>, Omitir>
+  | Omit<IUbicacionBase<'Depósito'>, Omitir>;
 
 export const UpdateUbicacionSchema = z.union([
   VarianteUbicacionTerminal.omit(camposOmitidos).required({ categoria: true }),
@@ -332,6 +359,9 @@ export const UpdateUbicacionSchema = z.union([
     categoria: true,
   }),
   VarianteUbicacionAlarmas.omit(camposOmitidos).required({
+    categoria: true,
+  }),
+  VarianteUbicacionDeposito.omit(camposOmitidos).required({
     categoria: true,
   }),
 ]);
@@ -363,6 +393,9 @@ export type IUpdateUbicacion =
     >)
   | ({ categoria: 'Alarmas' } & Partial<
       Omit<IUbicacionBase<'Alarmas'>, Omitir | 'categoria'>
+    >)
+  | ({ categoria: 'Depósito' } & Partial<
+      Omit<IUbicacionBase<'Depósito'>, Omitir | 'categoria'>
     >);
 
 /* ────────────────────────────────────────────────
@@ -384,6 +417,7 @@ export const UbicacionCacheSchema = z.union([
   VarianteUbicacionVehiculos.omit(camposOmitidosCache),
   VarianteUbicacionLuminarias.omit(camposOmitidosCache),
   VarianteUbicacionAlarmas.omit(camposOmitidosCache),
+  VarianteUbicacionDeposito.omit(camposOmitidosCache),
 ]);
 
 export type IUbicacionCache = Omit<IUbicacion, 'cliente' | 'ancestros'>;

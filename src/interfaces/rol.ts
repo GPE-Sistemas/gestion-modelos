@@ -426,6 +426,26 @@ export const AccionesRolSchema = z.enum([
   'Facturación - Editar configuración de facturación',
   'Facturación - Ver importes', // Nivel 0 no lo tiene por defecto
   // *******************************************
+  // MÓDULO STOCK
+  // *******************************************
+  // El técnico usa 'Servicio Técnico - Atender solicitudes' para su propia caja.
+  'Stock - Ver stock',
+  'Stock - Ver movimientos',
+  'Stock - Ver artículos',
+  'Stock - Gestionar artículos',
+  'Stock - Ver depósitos',
+  'Stock - Gestionar depósitos',
+  'Stock - Ver personas',
+  'Stock - Gestionar personas',
+  'Stock - Recibir',
+  'Stock - Entregar',
+  'Stock - Devolver',
+  'Stock - Transferir',
+  'Stock - Recontar',
+  'Stock - Dar de baja',
+  'Stock - Revertir',
+  'Stock - Exportar',
+  // *******************************************
   // MÓDULO AUDITORÍAS
   // *******************************************
   'Auditorías - Ver auditorías',
