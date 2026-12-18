@@ -239,12 +239,16 @@ func TestSubSchemasSonSoloLosSubDocumentosReales(t *testing.T) {
 		"liquidaciones.lineas",
 		"liquidaciones.porAlicuota",
 		"liquidaciones.tipoCambio",
+		"operacionstocks.firma",
+		"operacionstocks.lineas",
+		"operacionstocks.referencia",
 		"precios.ajuste",
 		"precios.descuento",
 		"precios.escalas",
 		"recorridos.paradas",
 		"recorridosdinamicos.detalleCumplimiento",
 		"recorridosdinamicos.paradas",
+		"saldostocks.lugar",
 		"trackers.t1000b",
 	}
 	var hay []string

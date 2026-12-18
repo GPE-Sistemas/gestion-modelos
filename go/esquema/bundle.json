@@ -413,6 +413,22 @@
     "Facturación - Exportar liquidaciones",
     "Facturación - Editar configuración de facturación",
     "Facturación - Ver importes",
+    "Stock - Ver stock",
+    "Stock - Ver movimientos",
+    "Stock - Ver artículos",
+    "Stock - Gestionar artículos",
+    "Stock - Ver depósitos",
+    "Stock - Gestionar depósitos",
+    "Stock - Ver personas",
+    "Stock - Gestionar personas",
+    "Stock - Recibir",
+    "Stock - Entregar",
+    "Stock - Devolver",
+    "Stock - Transferir",
+    "Stock - Recontar",
+    "Stock - Dar de baja",
+    "Stock - Revertir",
+    "Stock - Exportar",
     "Auditorías - Ver auditorías",
     "Alertas Seguridad - Crear",
     "Alertas Seguridad - Atender",
@@ -1289,6 +1305,116 @@
     "triggerName"
    ],
    "additionalProperties": false
+  },
+  "ArticuloSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ArticuloSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "type": "string"
+    },
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "codigo": {
+     "type": "string"
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "descripcion": {
+     "type": "string"
+    },
+    "categoria": {
+     "type": "string"
+    },
+    "unidad": {
+     "$ref": "#/$defs/UnidadMedidaStockSchema"
+    },
+    "tracking": {
+     "$ref": "#/$defs/TrackingArticuloSchema"
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/EntidadesSchema"
+    },
+    "idModeloDispositivo": {
+     "x-bson": "objectId",
+     "x-ref": "ModeloDispositivoSchema",
+     "type": "string"
+    },
+    "usoServicioTecnico": {
+     "$ref": "#/$defs/UsoServicioTecnicoSchema"
+    },
+    "consumible": {
+     "type": "boolean"
+    },
+    "stockMinimo": {
+     "type": "number"
+    },
+    "activo": {
+     "type": "boolean"
+    },
+    "imagenes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "cliente": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idCliente",
+      "foreignField": "_id",
+      "justOne": true
+     },
+     "$ref": "#/$defs/ClienteSchema"
+    },
+    "ancestros": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idsAncestros",
+      "foreignField": "_id",
+      "justOne": false
+     },
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ClienteSchema"
+     }
+    },
+    "modeloDispositivo": {
+     "x-populate": {
+      "ref": "ModeloDispositivoSchema",
+      "localField": "idModeloDispositivo",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "required": [
+    "codigo",
+    "nombre",
+    "unidad",
+    "tracking",
+    "usoServicioTecnico",
+    "consumible"
+   ],
+   "additionalProperties": false,
+   "x-collection": "articulos"
   },
   "AsignacionSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -2263,7 +2389,8 @@
     "Destino Emergencia",
     "Vehiculos",
     "Luminarias",
-    "Alarmas"
+    "Alarmas",
+    "Depósito"
    ]
   },
   "CercanaSchema": {
@@ -4470,6 +4597,9 @@
     },
     "moduloAsistente": {
      "$ref": "#/$defs/ModuloAsistenteSchema"
+    },
+    "moduloStock": {
+     "$ref": "#/$defs/ModuloStockSchema"
     },
     "idsClientesQuePuedenAtenderEventos": {
      "type": "array",
@@ -7003,6 +7133,79 @@
    },
    "additionalProperties": false
   },
+  "CreateArticuloSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CreateArticuloSchema",
+   "type": "object",
+   "properties": {
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "codigo": {
+     "type": "string"
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "descripcion": {
+     "type": "string"
+    },
+    "categoria": {
+     "type": "string"
+    },
+    "unidad": {
+     "$ref": "#/$defs/UnidadMedidaStockSchema"
+    },
+    "tracking": {
+     "$ref": "#/$defs/TrackingArticuloSchema"
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/EntidadesSchema"
+    },
+    "idModeloDispositivo": {
+     "x-bson": "objectId",
+     "x-ref": "ModeloDispositivoSchema",
+     "type": "string"
+    },
+    "usoServicioTecnico": {
+     "$ref": "#/$defs/UsoServicioTecnicoSchema"
+    },
+    "consumible": {
+     "type": "boolean"
+    },
+    "stockMinimo": {
+     "type": "number"
+    },
+    "activo": {
+     "type": "boolean"
+    },
+    "imagenes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "codigo",
+    "nombre",
+    "unidad",
+    "tracking",
+    "usoServicioTecnico",
+    "consumible"
+   ],
+   "additionalProperties": false
+  },
   "CreateAsignacionSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CreateAsignacionSchema",
@@ -8706,6 +8909,57 @@
      "$ref": "#/$defs/MotivoCierreCumplimientoSchema"
     }
    },
+   "additionalProperties": false
+  },
+  "CreateCustodioSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CreateCustodioSchema",
+   "type": "object",
+   "properties": {
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "apellido": {
+     "type": "string"
+    },
+    "documento": {
+     "type": "string"
+    },
+    "telefono": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoCustodioSchema"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "activo": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "nombre",
+    "tipo"
+   ],
    "additionalProperties": false
   },
   "CreateDashcamSchema": {
@@ -14184,6 +14438,7 @@
     "tipoEntidad": {},
     "idArticulo": {
      "x-bson": "objectId",
+     "x-ref": "ArticuloSchema",
      "type": "string"
     }
    },
@@ -14473,6 +14728,86 @@
      }
     }
    },
+   "additionalProperties": false
+  },
+  "CreateOperacionStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CreateOperacionStockSchema",
+   "type": "object",
+   "properties": {
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoOperacionStockSchema"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoOperacionStockSchema"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    },
+    "idCustodio": {
+     "x-bson": "objectId",
+     "x-ref": "CustodioSchema",
+     "type": "string"
+    },
+    "fechaDevolucionEsperada": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "referencia": {
+     "$ref": "#/$defs/ReferenciaStockSchema"
+    },
+    "lineas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaOperacionStockSchema"
+     }
+    },
+    "nota": {
+     "type": "string"
+    },
+    "imagenes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "firma": {
+     "$ref": "#/$defs/FirmaOperacionStockSchema"
+    },
+    "idOperacionRevertida": {
+     "x-bson": "objectId",
+     "x-ref": "OperacionStockSchema",
+     "type": "string"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "idUsuarioActor": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    }
+   },
+   "required": [
+    "tipo",
+    "estado",
+    "fecha",
+    "lineas"
+   ],
    "additionalProperties": false
   },
   "CreatePasswordResetSchema": {
@@ -17334,6 +17669,62 @@
    },
    "additionalProperties": false
   },
+  "CreateSaldoStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CreateSaldoStockSchema",
+   "type": "object",
+   "properties": {
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "idArticulo": {
+     "type": "string",
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema"
+    },
+    "lugar": {
+     "$ref": "#/$defs/LugarStockSchema"
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/EntidadesSchema"
+    },
+    "idEntidad": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "serie": {
+     "type": "string"
+    },
+    "cantidad": {
+     "type": "number"
+    },
+    "fechaIngreso": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idUltimaOperacion": {
+     "x-bson": "objectId",
+     "x-ref": "OperacionStockSchema",
+     "type": "string"
+    }
+   },
+   "required": [
+    "idArticulo",
+    "lugar",
+    "cantidad"
+   ],
+   "additionalProperties": false
+  },
   "CreateServicioContratadoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CreateServicioContratadoSchema",
@@ -18643,6 +19034,56 @@
       }
      },
      "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "idCliente": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "string"
+      },
+      "idsAncestros": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "identificacion": {
+       "type": "string"
+      },
+      "fechaCreacion": {
+       "x-bson": "date",
+       "type": "string"
+      },
+      "direccion": {
+       "type": "string"
+      },
+      "geojson": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/GeoJSONSchema"
+      },
+      "fotos": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "color": {
+       "type": "string"
+      },
+      "categoria": {
+       "type": "string",
+       "const": "Depósito"
+      },
+      "valores": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/ValoresUbicacionDepositoSchema"
+      }
+     },
+     "additionalProperties": false
     }
    ]
   },
@@ -19531,6 +19972,94 @@
    "additionalProperties": {
     "$ref": "#/$defs/PuntoCurvaLuminariaSchema"
    }
+  },
+  "CustodioSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CustodioSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "type": "string"
+    },
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "apellido": {
+     "type": "string"
+    },
+    "documento": {
+     "type": "string"
+    },
+    "telefono": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoCustodioSchema"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "activo": {
+     "type": "boolean"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "cliente": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idCliente",
+      "foreignField": "_id",
+      "justOne": true
+     },
+     "$ref": "#/$defs/ClienteSchema"
+    },
+    "ancestros": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idsAncestros",
+      "foreignField": "_id",
+      "justOne": false
+     },
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ClienteSchema"
+     }
+    },
+    "usuario": {
+     "x-populate": {
+      "ref": "UsuarioSchema",
+      "localField": "idUsuario",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "required": [
+    "nombre",
+    "tipo"
+   ],
+   "additionalProperties": false,
+   "x-collection": "custodios"
   },
   "DashcamCacheSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -24220,6 +24749,15 @@
     "origen"
    ],
    "additionalProperties": false
+  },
+  "EstadoOperacionStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EstadoOperacionStockSchema",
+   "type": "string",
+   "enum": [
+    "Registrada",
+    "Revertida"
+   ]
   },
   "EstadoOperativoLuminariaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -29771,6 +30309,20 @@
    ],
    "additionalProperties": false
   },
+  "FirmaOperacionStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/FirmaOperacionStockSchema",
+   "type": "object",
+   "properties": {
+    "imagen": {
+     "type": "string"
+    },
+    "nombre": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "FlagsTrackersSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/FlagsTrackersSchema",
@@ -31452,6 +32004,45 @@
    ],
    "additionalProperties": false
   },
+  "LineaOperacionStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/LineaOperacionStockSchema",
+   "type": "object",
+   "properties": {
+    "idArticulo": {
+     "type": "string",
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema"
+    },
+    "cantidad": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "origen": {
+     "$ref": "#/$defs/LugarStockSchema"
+    },
+    "destino": {
+     "$ref": "#/$defs/LugarStockSchema"
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/EntidadesSchema"
+    },
+    "idEntidad": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "serie": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "idArticulo",
+    "cantidad",
+    "origen",
+    "destino"
+   ],
+   "additionalProperties": false
+  },
   "LiquidacionSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/LiquidacionSchema",
@@ -32507,6 +33098,24 @@
    },
    "additionalProperties": false
   },
+  "LugarStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/LugarStockSchema",
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "$ref": "#/$defs/TipoLugarStockSchema"
+    },
+    "id": {
+     "x-bson": "objectId",
+     "type": "string"
+    }
+   },
+   "required": [
+    "tipo"
+   ],
+   "additionalProperties": false
+  },
   "LuminariaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/LuminariaSchema",
@@ -33442,6 +34051,7 @@
     "tipoEntidad": {},
     "idArticulo": {
      "x-bson": "objectId",
+     "x-ref": "ArticuloSchema",
      "type": "string"
     },
     "fechaCreacion": {
@@ -33485,6 +34095,14 @@
       "justOne": true
      },
      "$ref": "#/$defs/UsuarioSchema"
+    },
+    "articulo": {
+     "x-populate": {
+      "ref": "ArticuloSchema",
+      "localField": "idArticulo",
+      "foreignField": "_id",
+      "justOne": true
+     }
     },
     "dispositivoLorawan": {
      "x-populate": {
@@ -34485,6 +35103,17 @@
    },
    "additionalProperties": false
   },
+  "ModuloStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ModuloStockSchema",
+   "type": "object",
+   "properties": {
+    "activo": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  },
   "ModuloTwilioSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ModuloTwilioSchema",
@@ -35218,6 +35847,115 @@
     "Instalación de nodo",
     "Instalación de luminaria y nodo"
    ]
+  },
+  "OperacionStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/OperacionStockSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "type": "string"
+    },
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoOperacionStockSchema"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoOperacionStockSchema"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    },
+    "idCustodio": {
+     "x-bson": "objectId",
+     "x-ref": "CustodioSchema",
+     "type": "string"
+    },
+    "fechaDevolucionEsperada": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "referencia": {
+     "$ref": "#/$defs/ReferenciaStockSchema"
+    },
+    "lineas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaOperacionStockSchema"
+     }
+    },
+    "nota": {
+     "type": "string"
+    },
+    "imagenes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "firma": {
+     "$ref": "#/$defs/FirmaOperacionStockSchema"
+    },
+    "idOperacionRevertida": {
+     "x-bson": "objectId",
+     "x-ref": "OperacionStockSchema",
+     "type": "string"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "idUsuarioActor": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "cliente": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idCliente",
+      "foreignField": "_id",
+      "justOne": true
+     },
+     "$ref": "#/$defs/ClienteSchema"
+    },
+    "ancestros": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idsAncestros",
+      "foreignField": "_id",
+      "justOne": false
+     },
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ClienteSchema"
+     }
+    }
+   },
+   "required": [
+    "tipo",
+    "estado",
+    "fecha",
+    "lineas"
+   ],
+   "additionalProperties": false,
+   "x-collection": "operacionstocks"
   },
   "OperadorSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -37023,6 +37761,25 @@
    },
    "additionalProperties": false,
    "x-collection": "recorridos"
+  },
+  "ReferenciaStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ReferenciaStockSchema",
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "$ref": "#/$defs/TipoReferenciaStockSchema"
+    },
+    "id": {
+     "type": "string",
+     "x-bson": "objectId"
+    }
+   },
+   "required": [
+    "tipo",
+    "id"
+   ],
+   "additionalProperties": false
   },
   "ReglaReenvioSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -42738,6 +43495,87 @@
    },
    "additionalProperties": false
   },
+  "SaldoStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/SaldoStockSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "type": "string"
+    },
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "idArticulo": {
+     "type": "string",
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema"
+    },
+    "lugar": {
+     "$ref": "#/$defs/LugarStockSchema"
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/EntidadesSchema"
+    },
+    "idEntidad": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "serie": {
+     "type": "string"
+    },
+    "cantidad": {
+     "type": "number"
+    },
+    "fechaIngreso": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idUltimaOperacion": {
+     "x-bson": "objectId",
+     "x-ref": "OperacionStockSchema",
+     "type": "string"
+    },
+    "cliente": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idCliente",
+      "foreignField": "_id",
+      "justOne": true
+     },
+     "$ref": "#/$defs/ClienteSchema"
+    },
+    "ancestros": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idsAncestros",
+      "foreignField": "_id",
+      "justOne": false
+     },
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ClienteSchema"
+     }
+    }
+   },
+   "required": [
+    "idArticulo",
+    "lugar",
+    "cantidad"
+   ],
+   "additionalProperties": false,
+   "x-collection": "saldostocks"
+  },
   "SensorPorZonaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/SensorPorZonaSchema",
@@ -44935,6 +45773,17 @@
     "Cierre"
    ]
   },
+  "TipoCustodioSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoCustodioSchema",
+   "type": "string",
+   "enum": [
+    "tecnico",
+    "empleado",
+    "contratista",
+    "otro"
+   ]
+  },
   "TipoDeCronogramaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/TipoDeCronogramaSchema",
@@ -45326,6 +46175,19 @@
     "Log Mensaje"
    ]
   },
+  "TipoLugarStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoLugarStockSchema",
+   "type": "string",
+   "enum": [
+    "deposito",
+    "persona",
+    "proveedores",
+    "instalado",
+    "bajas",
+    "ajuste"
+   ]
+  },
   "TipoMaterialServicioTecnicoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/TipoMaterialServicioTecnicoSchema",
@@ -45343,6 +46205,22 @@
    "enum": [
     "Contacto",
     "Nota"
+   ]
+  },
+  "TipoOperacionStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoOperacionStockSchema",
+   "type": "string",
+   "enum": [
+    "Recepción",
+    "Entrega",
+    "Devolución",
+    "Consumo",
+    "Retiro",
+    "Transferencia",
+    "Recuento",
+    "Baja",
+    "Reversión"
    ]
   },
   "TipoParadaSchema": {
@@ -45371,6 +46249,17 @@
    "enum": [
     "km",
     "fecha"
+   ]
+  },
+  "TipoReferenciaStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TipoReferenciaStockSchema",
+   "type": "string",
+   "enum": [
+    "EventoGenerico",
+    "Luminaria",
+    "Puesta",
+    "MaterialServicioTecnico"
    ]
   },
   "TipoResumenDatosSchema": {
@@ -46272,6 +47161,15 @@
    ],
    "additionalProperties": false
   },
+  "TrackingArticuloSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/TrackingArticuloSchema",
+   "type": "string",
+   "enum": [
+    "cantidad",
+    "unidad"
+   ]
+  },
   "TratamientoEventoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/TratamientoEventoSchema",
@@ -46993,6 +47891,59 @@
       }
      },
      "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "_id": {
+       "type": "string"
+      },
+      "idCliente": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "string"
+      },
+      "idsAncestros": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "identificacion": {
+       "type": "string"
+      },
+      "fechaCreacion": {
+       "x-bson": "date",
+       "type": "string"
+      },
+      "direccion": {
+       "type": "string"
+      },
+      "geojson": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/GeoJSONSchema"
+      },
+      "fotos": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "color": {
+       "type": "string"
+      },
+      "categoria": {
+       "type": "string",
+       "const": "Depósito"
+      },
+      "valores": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/ValoresUbicacionDepositoSchema"
+      }
+     },
+     "additionalProperties": false
     }
    ]
   },
@@ -47697,6 +48648,80 @@
       }
      },
      "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "_id": {
+       "type": "string"
+      },
+      "idCliente": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "string"
+      },
+      "idsAncestros": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "identificacion": {
+       "type": "string"
+      },
+      "fechaCreacion": {
+       "x-bson": "date",
+       "type": "string"
+      },
+      "direccion": {
+       "type": "string"
+      },
+      "geojson": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/GeoJSONSchema"
+      },
+      "fotos": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "color": {
+       "type": "string"
+      },
+      "cliente": {
+       "x-populate": {
+        "ref": "ClienteSchema",
+        "localField": "idCliente",
+        "foreignField": "_id",
+        "justOne": true
+       },
+       "$ref": "#/$defs/ClienteSchema"
+      },
+      "ancestros": {
+       "x-populate": {
+        "ref": "ClienteSchema",
+        "localField": "idsAncestros",
+        "foreignField": "_id",
+        "justOne": false
+       },
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/ClienteSchema"
+       }
+      },
+      "categoria": {
+       "type": "string",
+       "const": "Depósito"
+      },
+      "valores": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/ValoresUbicacionDepositoSchema"
+      }
+     },
+     "additionalProperties": false
     }
    ],
    "x-collection": "ubicacions"
@@ -48047,6 +49072,18 @@
    "additionalProperties": false,
    "x-collection": "ultimotrackeos"
   },
+  "UnidadMedidaStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UnidadMedidaStockSchema",
+   "type": "string",
+   "enum": [
+    "unidad",
+    "metro",
+    "kilogramo",
+    "litro",
+    "caja"
+   ]
+  },
   "UpdateActividadUsuarioSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/UpdateActividadUsuarioSchema",
@@ -48328,6 +49365,58 @@
      "type": "array",
      "items": {
       "$ref": "#/$defs/ClienteSchema"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "UpdateArticuloSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateArticuloSchema",
+   "type": "object",
+   "properties": {
+    "codigo": {
+     "type": "string"
+    },
+    "nombre": {
+     "type": "string"
+    },
+    "descripcion": {
+     "type": "string"
+    },
+    "categoria": {
+     "type": "string"
+    },
+    "unidad": {
+     "$ref": "#/$defs/UnidadMedidaStockSchema"
+    },
+    "tracking": {
+     "$ref": "#/$defs/TrackingArticuloSchema"
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/EntidadesSchema"
+    },
+    "idModeloDispositivo": {
+     "x-bson": "objectId",
+     "x-ref": "ModeloDispositivoSchema",
+     "type": "string"
+    },
+    "usoServicioTecnico": {
+     "$ref": "#/$defs/UsoServicioTecnicoSchema"
+    },
+    "consumible": {
+     "type": "boolean"
+    },
+    "stockMinimo": {
+     "type": "number"
+    },
+    "activo": {
+     "type": "boolean"
+    },
+    "imagenes": {
+     "type": "array",
+     "items": {
+      "type": "string"
      }
     }
    },
@@ -49825,6 +50914,40 @@
     },
     "motivoCierre": {
      "$ref": "#/$defs/MotivoCierreCumplimientoSchema"
+    }
+   },
+   "additionalProperties": false
+  },
+  "UpdateCustodioSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateCustodioSchema",
+   "type": "object",
+   "properties": {
+    "nombre": {
+     "type": "string"
+    },
+    "apellido": {
+     "type": "string"
+    },
+    "documento": {
+     "type": "string"
+    },
+    "telefono": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "tipo": {
+     "$ref": "#/$defs/TipoCustodioSchema"
+    },
+    "idUsuario": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "activo": {
+     "type": "boolean"
     }
    },
    "additionalProperties": false
@@ -55230,6 +56353,7 @@
     "tipoEntidad": {},
     "idArticulo": {
      "x-bson": "objectId",
+     "x-ref": "ArticuloSchema",
      "type": "string"
     }
    },
@@ -55498,6 +56622,67 @@
      "items": {
       "$ref": "#/$defs/ClienteSchema"
      }
+    }
+   },
+   "additionalProperties": false
+  },
+  "UpdateOperacionStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateOperacionStockSchema",
+   "type": "object",
+   "properties": {
+    "tipo": {
+     "$ref": "#/$defs/TipoOperacionStockSchema"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoOperacionStockSchema"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    },
+    "idCustodio": {
+     "x-bson": "objectId",
+     "x-ref": "CustodioSchema",
+     "type": "string"
+    },
+    "fechaDevolucionEsperada": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "referencia": {
+     "$ref": "#/$defs/ReferenciaStockSchema"
+    },
+    "lineas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaOperacionStockSchema"
+     }
+    },
+    "nota": {
+     "type": "string"
+    },
+    "imagenes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "firma": {
+     "$ref": "#/$defs/FirmaOperacionStockSchema"
+    },
+    "idOperacionRevertida": {
+     "x-bson": "objectId",
+     "x-ref": "OperacionStockSchema",
+     "type": "string"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "idUsuarioActor": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
     }
    },
    "additionalProperties": false
@@ -58357,6 +59542,44 @@
    },
    "additionalProperties": false
   },
+  "UpdateSaldoStockSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateSaldoStockSchema",
+   "type": "object",
+   "properties": {
+    "idArticulo": {
+     "type": "string",
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema"
+    },
+    "lugar": {
+     "$ref": "#/$defs/LugarStockSchema"
+    },
+    "tipoEntidad": {
+     "$ref": "#/$defs/EntidadesSchema"
+    },
+    "idEntidad": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "serie": {
+     "type": "string"
+    },
+    "cantidad": {
+     "type": "number"
+    },
+    "fechaIngreso": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idUltimaOperacion": {
+     "x-bson": "objectId",
+     "x-ref": "OperacionStockSchema",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "UpdateServicioContratadoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/UpdateServicioContratadoSchema",
@@ -59690,6 +60913,59 @@
       "categoria"
      ],
      "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "idCliente": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "string"
+      },
+      "idsAncestros": {
+       "x-bson": "objectId",
+       "x-ref": "ClienteSchema",
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "identificacion": {
+       "type": "string"
+      },
+      "fechaCreacion": {
+       "x-bson": "date",
+       "type": "string"
+      },
+      "direccion": {
+       "type": "string"
+      },
+      "geojson": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/GeoJSONSchema"
+      },
+      "fotos": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "color": {
+       "type": "string"
+      },
+      "categoria": {
+       "type": "string",
+       "const": "Depósito"
+      },
+      "valores": {
+       "x-bson": "mixed",
+       "$ref": "#/$defs/ValoresUbicacionDepositoSchema"
+      }
+     },
+     "required": [
+      "categoria"
+     ],
+     "additionalProperties": false
     }
    ]
   },
@@ -59908,6 +61184,16 @@
     }
    },
    "additionalProperties": false
+  },
+  "UsoServicioTecnicoSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UsoServicioTecnicoSchema",
+   "type": "string",
+   "enum": [
+    "no",
+    "permitido",
+    "exclusivo"
+   ]
   },
   "UsuarioSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -60522,6 +61808,23 @@
     },
     "tipoEmergencia": {
      "$ref": "#/$defs/TipoEmergenciaSchema"
+    },
+    "activo": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  },
+  "ValoresUbicacionDepositoSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ValoresUbicacionDepositoSchema",
+   "type": "object",
+   "properties": {
+    "idPadre": {
+     "type": "string"
+    },
+    "codigo": {
+     "type": "string"
     },
     "activo": {
      "type": "boolean"
