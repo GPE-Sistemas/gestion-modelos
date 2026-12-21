@@ -45807,7 +45807,8 @@
     "tecnico",
     "empleado",
     "contratista",
-    "otro"
+    "otro",
+    "proveedor"
    ]
   },
   "TipoDeCronogramaSchema": {

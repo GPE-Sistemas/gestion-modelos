@@ -34,11 +34,15 @@ export const UsoServicioTecnicoSchema = z.enum([
 ]);
 export type UsoServicioTecnico = z.infer<typeof UsoServicioTecnicoSchema>;
 
+/** `proveedor`: de quien llega el stock (origen de una Recepción). No tiene
+ *  saldo propio ni recibe Entregas; se carga en Stock ▸ Personas. No tiene
+ *  relación con los proveedores de Vehículos (`IProveedor`). */
 export const TipoCustodioSchema = z.enum([
   'tecnico',
   'empleado',
   'contratista',
   'otro',
+  'proveedor',
 ]);
 export type TipoCustodio = z.infer<typeof TipoCustodioSchema>;
 
@@ -60,7 +64,9 @@ export type TipoOperacionStock = z.infer<typeof TipoOperacionStockSchema>;
 export const EstadoOperacionStockSchema = z.enum(['Registrada', 'Revertida']);
 export type EstadoOperacionStock = z.infer<typeof EstadoOperacionStockSchema>;
 
-/** Lugares fijos: no son documentos, no llevan `id`. */
+/** Lugares fijos: no son documentos, no llevan `id`. Excepción: `proveedores`
+ *  puede llevar el id del Custodio de tipo `proveedor` que entregó (opcional;
+ *  sin id, «proveedor sin identificar»). */
 export const LUGARES_FIJOS = [
   'proveedores',
   'instalado',
@@ -70,7 +76,7 @@ export const LUGARES_FIJOS = [
 export type LugarFijoStock = (typeof LUGARES_FIJOS)[number];
 
 /** `deposito` (id = IUbicacion categoría Depósito) y `persona` (id =
- *  Custodio) llevan `id`; los fijos no. */
+ *  Custodio) llevan `id`; los fijos no, salvo `proveedores` (id opcional). */
 export const TipoLugarStockSchema = z.enum([
   'deposito',
   'persona',
