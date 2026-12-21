@@ -174,6 +174,9 @@ func castDe(n *nodoJSON) (FieldType, bool) {
 	if esArray {
 		tipo = n.Items.Tipo
 	}
+	if tipo == "" {
+		tipo = tipoNoNulo(n)
+	}
 	switch tipo {
 	case "number":
 		return Number, true
@@ -181,6 +184,25 @@ func castDe(n *nodoJSON) (FieldType, bool) {
 		return Bool, true
 	}
 	return "", false
+}
+
+// tipoNoNulo resuelve el tipo de un nullable: zod emite `X | null` como
+// `anyOf: [{type: X}, {type: "null"}]` (vecinos.sexo es `boolean | null`), y
+// Mongoose lo castea como X. Si hay más de una variante no nula no hay un
+// casteo que elegir: devuelve "". Agregado para Seguridad; gestion-modelos no
+// tiene nullables primitivos.
+func tipoNoNulo(n *nodoJSON) tipoJSON {
+	var tipo tipoJSON
+	for _, v := range n.AnyOf {
+		if v == nil || v.Tipo == "null" {
+			continue
+		}
+		if tipo != "" || v.Tipo == "" {
+			return ""
+		}
+		tipo = v.Tipo
+	}
+	return tipo
 }
 
 // virtualDe arma el Virtual de una prop, si la prop declara uno.

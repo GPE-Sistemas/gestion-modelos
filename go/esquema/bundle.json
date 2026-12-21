@@ -2801,7 +2801,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -6364,33 +6367,21 @@
      "type": "string"
     },
     "tokensEntrada": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensCache": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensSalida": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "ms": {
@@ -7800,7 +7791,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -8577,33 +8571,21 @@
      "type": "string"
     },
     "tokensEntrada": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensCache": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensSalida": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "ms": {
@@ -9385,13 +9367,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -14065,13 +14043,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -14205,13 +14179,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -14345,13 +14315,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -21027,7 +20993,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "visitado": {
      "type": "boolean"
@@ -21679,13 +21648,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -21908,13 +21873,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -23192,13 +23153,9 @@
      "type": "string"
     },
     "accessAllowTime": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "areaIds": {
@@ -23208,23 +23165,15 @@
      }
     },
     "memo": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "oneClickArming": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     }
    },
@@ -23474,13 +23423,9 @@
      "$ref": "#/$defs/ProximoGetDownlinkJobSchema"
     },
     "idUsuario": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "datosExtra": {
@@ -24704,13 +24649,9 @@
      "$ref": "#/$defs/CodigoEstadoLuminariaSchema"
     },
     "encendida": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     },
     "motivo": {
@@ -24953,7 +24894,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -25013,7 +24957,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -30754,7 +30701,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "radius": {
      "type": "number"
@@ -30787,7 +30737,10 @@
        {
         "type": "number"
        }
-      ]
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
      }
     }
    },
@@ -30846,7 +30799,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     }
    },
    "required": [
@@ -30878,10 +30834,16 @@
          {
           "type": "number"
          }
-        ]
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
        }
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 1,
+     "maxItems": 1
     }
    },
    "required": [
@@ -31737,13 +31699,9 @@
          "type": "string"
         },
         "perfilNombre": {
-         "anyOf": [
-          {
-           "type": "string"
-          },
-          {
-           "type": "null"
-          }
+         "type": [
+          "string",
+          "null"
          ]
         }
        },
@@ -31794,13 +31752,9 @@
      ]
     },
     "perfilNombre": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "elegible": {
@@ -33305,13 +33259,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -33524,13 +33474,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -33743,13 +33689,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -33868,7 +33810,10 @@
          {
           "type": "number"
          }
-        ]
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
        }
       },
       "inicio": {
@@ -35410,23 +35355,15 @@
      "type": "string"
     },
     "perfilNombre": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "prioridad": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "esEfectivo": {
@@ -37288,13 +37225,9 @@
      "type": "number"
     },
     "nombre": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "detalle": {
@@ -37304,13 +37237,9 @@
      "type": "string"
     },
     "fecha": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     }
    },
@@ -49936,7 +49865,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -51401,13 +51333,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -56006,13 +55934,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -56146,13 +56070,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -56286,13 +56206,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -62171,7 +62087,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "salidaCoords": {
      "type": "array",
@@ -62182,7 +62101,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "trips": {
      "type": "array",
