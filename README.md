@@ -157,4 +157,4 @@ hay: este repo no tiene tests.**
   consumidores. Si necesitás que algo sepa a dónde apunta, **anotalo**, no
   cambies el tipo.
 
-Ver `CLAUDE.md` para el detalle de cada trampa y el daño concreto de tocarla.
+Ver `docs/REGLAS.md` para el detalle de cada trampa y el daño concreto de tocarla.
