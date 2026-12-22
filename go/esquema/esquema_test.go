@@ -1,6 +1,7 @@
 package esquema
 
 import (
+	"encoding/json"
 	"slices"
 	"testing"
 )
@@ -278,5 +279,52 @@ func TestVirtualsBajaDentroDeUnMixedPorqueUnMixedNoApagaLosVirtuals(t *testing.T
 	// Y el casteo sigue apagado ahí adentro.
 	if ft, hay := m.FieldTypes["detallesEmergencias.idHospital"]; hay {
 		t.Errorf("FieldTypes tiene detallesEmergencias.idHospital = %v, y está en un Mixed", ft)
+	}
+}
+
+func TestNodoJSONAceptaBooleanSchemas(t *testing.T) {
+	// z.tuple emite `"prefixItems": [...], "items": false`.
+	var n nodoJSON
+	if err := json.Unmarshal([]byte(`{"type":"array","prefixItems":[{"type":"number"}],"items":false}`), &n); err != nil {
+		t.Fatalf("Unmarshal: %v", err)
+	}
+	if n.Items == nil || n.Items.Tipo != "" {
+		t.Errorf("items:false debería quedar como nodo vacío, quedó %+v", n.Items)
+	}
+}
+
+func TestTipoJSONComoArray(t *testing.T) {
+	casos := map[string]tipoJSON{
+		`"string"`:                   "string",
+		`["boolean","null"]`:         "boolean",
+		`["null","number"]`:          "number",
+		`["string","number"]`:        "",
+		`["string","number","null"]`: "",
+	}
+	for in, esperado := range casos {
+		var n nodoJSON
+		if err := json.Unmarshal([]byte(`{"type":`+in+`}`), &n); err != nil {
+			t.Fatalf("Unmarshal %s: %v", in, err)
+		}
+		if n.Tipo != esperado {
+			t.Errorf("type %s → %q; esperaba %q", in, n.Tipo, esperado)
+		}
+	}
+}
+
+func TestTipoNoNuloResuelveElNullable(t *testing.T) {
+	casos := map[string]tipoJSON{
+		`[{"type":"boolean"},{"type":"null"}]`:                  "boolean",
+		`[{"type":"string"},{"type":"number"},{"type":"null"}]`: "",
+		`[{"type":"null"}]`:                                     "",
+	}
+	for in, esperado := range casos {
+		var n nodoJSON
+		if err := json.Unmarshal([]byte(`{"anyOf":`+in+`}`), &n); err != nil {
+			t.Fatalf("Unmarshal %s: %v", in, err)
+		}
+		if real := tipoNoNulo(&n); real != esperado {
+			t.Errorf("anyOf %s → %q; esperaba %q", in, real, esperado)
+		}
 	}
 }
