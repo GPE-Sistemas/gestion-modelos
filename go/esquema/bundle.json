@@ -9321,6 +9321,9 @@
      "x-setter": "uppercase",
      "type": "string"
     },
+    "idExterno": {
+     "type": "string"
+    },
     "idSim1": {
      "x-bson": "objectId",
      "type": "string"
@@ -21615,6 +21618,9 @@
      "x-setter": "uppercase",
      "type": "string"
     },
+    "idExterno": {
+     "type": "string"
+    },
     "idSim1": {
      "x-bson": "objectId",
      "type": "string"
@@ -21842,6 +21848,9 @@
     },
     "numeroAbonado": {
      "x-setter": "uppercase",
+     "type": "string"
+    },
+    "idExterno": {
      "type": "string"
     },
     "idSim1": {
@@ -51337,6 +51346,9 @@
     },
     "numeroAbonado": {
      "x-setter": "uppercase",
+     "type": "string"
+    },
+    "idExterno": {
      "type": "string"
     },
     "idSim1": {

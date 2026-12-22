@@ -349,6 +349,9 @@ export const DispositivoAlarmaSchema = z
       .meta({ 'x-bson': 'objectId', 'x-ref': 'ClienteSchema' }),
     nombre: z.string().optional(),
     numeroAbonado: z.string().optional().meta({ 'x-setter': 'uppercase' }),
+    // Id de la cuenta en el sistema de origen (Bykom: `order_id`). Índice único
+    // parcial global (`$type: string`) creado a mano en Mongo: `idExterno_1`.
+    idExterno: z.string().optional(),
     // FK plana a `sims` (cast objectId). Populate por virtuals nombrados
     // sim1/sim2 (x-populate), NO in-place — mismo patrón que `comunicador`. Sin x-ref.
     idSim1: z.string().optional().meta({ 'x-bson': 'objectId' }),
@@ -549,6 +552,7 @@ export interface IDispositivoAlarma {
   idsAncestros?: string[];
   nombre?: string;
   numeroAbonado?: string;
+  idExterno?: string;
   idSim1?: string;
   idSim2?: string;
   idsClientesQuePuedenAtender?: string[];
