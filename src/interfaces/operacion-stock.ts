@@ -53,6 +53,7 @@ export const TipoOperacionStockSchema = z.enum([
   'Consumo',
   'Retiro',
   'Transferencia',
+  'Traspaso',
   'Recuento',
   'Baja',
   'Reversión',
