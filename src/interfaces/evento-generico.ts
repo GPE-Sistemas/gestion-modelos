@@ -171,6 +171,8 @@ export const ValoresEventoTrackerSchema = ValoresEventoBaseSchema.extend({
   // con el nivel medido: el evento se cierra como 'Finalizada'.
   falsaAlarma: z.boolean().optional(),
   motivoFalsaAlarma: z.string().optional(),
+  /** Hora real del hecho según el equipo; `fechaCreacion` es la de alta del evento. */
+  timestamp: z.string().optional(),
 });
 export type IValoresEventoTracker = z.infer<typeof ValoresEventoTrackerSchema>;
 
@@ -237,6 +239,8 @@ export const EvidenciaDashcamSchema = z.object({
   tamanio: z.number().optional(),
   estado: EstadoEvidenciaDashcamSchema.optional(),
   fechaRecepcion: z.string().optional(),
+  /** Hora en que la cámara sacó la foto pedida desde el evento (no la del evento). */
+  fechaCaptura: z.string().optional(),
 });
 export type IEvidenciaDashcam = z.infer<typeof EvidenciaDashcamSchema>;
 

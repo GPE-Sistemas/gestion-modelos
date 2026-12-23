@@ -65,6 +65,21 @@ export type IEquipoDashcam = z.infer<typeof EquipoDashcamSchema>;
 export const FlujoVideoDashcamSchema = z.enum(['Principal', 'Secundario']);
 export type FlujoVideoDashcam = z.infer<typeof FlujoVideoDashcamSchema>;
 
+// Foto que IRIX le pide sola a la cámara cuando se genera un evento del vehículo
+// que no es de la propia cámara. Sólo se pide con `activa` y si la categoría del
+// evento está entre las elegidas.
+export const ConfigFotoAutomaticaDashcamSchema = z.object({
+  /** Sin cargar = apagada. */
+  activa: z.boolean().optional(),
+  /** Canales que sacan foto (`canales[].numero`). */
+  canales: z.array(z.number()).optional(),
+  /** Nombres de categoría de evento (el evento guarda el nombre, no el id). */
+  categorias: z.array(z.string()).optional(),
+});
+export type IConfigFotoAutomaticaDashcam = z.infer<
+  typeof ConfigFotoAutomaticaDashcamSchema
+>;
+
 // Ajustes de video del lado de IRIX (no se envían al equipo).
 export const ConfigVideoDashcamSchema = z.object({
   /** Flujo para "Ver en vivo": el secundario consume mucho menos 4G. */
@@ -73,6 +88,7 @@ export const ConfigVideoDashcamSchema = z.object({
   duracionMaximaEnVivo: z.number().optional(),
   /** Pedir automáticamente la evidencia (0x9208) de cada alarma que la anuncie. */
   solicitarEvidencia: z.boolean().optional(),
+  fotoAutomatica: ConfigFotoAutomaticaDashcamSchema.optional(),
 });
 export type IConfigVideoDashcam = z.infer<typeof ConfigVideoDashcamSchema>;
 
