@@ -1,10 +1,12 @@
 package esquema
 
+import "encoding/json"
+
 // nodoJSON es el subconjunto de JSON Schema que emite `z.toJSONSchema` y que
 // este paquete necesita leer. No pretende ser un parser de JSON Schema
 // completo: es la forma concreta de NUESTRO bundle.
 type nodoJSON struct {
-	Tipo       string               `json:"type"`
+	Tipo       tipoJSON             `json:"type"`
 	Ref        string               `json:"$ref"`
 	Items      *nodoJSON            `json:"items"`
 	Properties map[string]*nodoJSON `json:"properties"`
@@ -12,7 +14,7 @@ type nodoJSON struct {
 	OneOf      []*nodoJSON          `json:"oneOf"`
 
 	// Anotaciones de persistencia (.meta() de zod). La convención está
-	// documentada en gestion-modelos/CLAUDE.md §5.
+	// documentada en el CLAUDE.md de este repo (copiada de gestion-modelos).
 	Collection string        `json:"x-collection"`
 	Bson       string        `json:"x-bson"`
 	Setter     string        `json:"x-setter"`
@@ -138,4 +140,53 @@ func (n *nodoJSON) esVirtual() bool {
 // path del documento, no se persiste ni se inicializa.
 func (n *nodoJSON) esComputed() bool {
 	return n.Computed || (n.esArray() && n.Items.Computed)
+}
+
+// UnmarshalJSON acepta los "boolean schemas" de JSON Schema (`true` / `false`)
+// donde se espera un nodo. zod los emite en las tuplas (`z.tuple`):
+// `"prefixItems": [...], "items": false`. Seguridad los usa (coordenadas
+// `[lng, lat]` de los geojson); gestion-modelos no tiene tuplas, por eso el
+// paquete original no lo necesitaba. Un boolean schema no tiene tipo ni
+// anotaciones: queda como nodo vacío, que no castea ni popula nada.
+func (n *nodoJSON) UnmarshalJSON(data []byte) error {
+	if len(data) > 0 && (data[0] == 't' || data[0] == 'f') {
+		*n = nodoJSON{}
+		return nil
+	}
+	type plano nodoJSON // sin el método, para no recursar
+	return json.Unmarshal(data, (*plano)(n))
+}
+
+// tipoJSON es el `type` de un nodo. zod lo emite como string, salvo en las
+// uniones de primitivos, donde emite un array: `z.union([z.string(),
+// z.number()])` → `["string", "number"]`, y `boolean | null` → `["boolean",
+// "null"]` (Seguridad tiene 17; gestion-modelos ninguna).
+//
+// Del array se queda con el único tipo que no sea "null" (`boolean | null` se
+// castea como boolean, igual que Mongoose con un @Prop Boolean). Si hay dos o
+// más tipos reales no hay un casteo que elegir: queda "".
+type tipoJSON string
+
+func (t *tipoJSON) UnmarshalJSON(data []byte) error {
+	var s string
+	if err := json.Unmarshal(data, &s); err == nil {
+		*t = tipoJSON(s)
+		return nil
+	}
+	var varios []string
+	if err := json.Unmarshal(data, &varios); err != nil {
+		return err
+	}
+	*t = ""
+	for _, v := range varios {
+		if v == "null" {
+			continue
+		}
+		if *t != "" {
+			*t = ""
+			return nil
+		}
+		*t = tipoJSON(v)
+	}
+	return nil
 }
