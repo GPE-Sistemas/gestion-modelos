@@ -225,6 +225,9 @@ func TestSubSchemasSonSoloLosSubDocumentosReales(t *testing.T) {
 	// configperfils.migracion ({idsOrigen, pendiente}) es sub-schema real para
 	// que idsOrigen se castee a ObjectId y para poder apagar `pendiente` sin
 	// reescribir idsOrigen.
+	//
+	// ventas.lineas lleva ObjectIds (producto y artículo) que tienen que castearse,
+	// igual que operacionstocks.lineas.
 	permitidos := []string{
 		"activos.vehiculo",
 		"configperfils.migracion",
@@ -250,6 +253,7 @@ func TestSubSchemasSonSoloLosSubDocumentosReales(t *testing.T) {
 		"recorridosdinamicos.paradas",
 		"saldostocks.lugar",
 		"trackers.t1000b",
+		"ventas.lineas",
 	}
 	var hay []string
 	for _, m := range r.Todas() {

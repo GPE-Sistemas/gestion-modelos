@@ -413,6 +413,12 @@
     "Facturación - Exportar liquidaciones",
     "Facturación - Editar configuración de facturación",
     "Facturación - Ver importes",
+    "Ventas - Ver ventas",
+    "Ventas - Crear ventas",
+    "Ventas - Confirmar ventas",
+    "Ventas - Entregar",
+    "Ventas - Registrar devoluciones",
+    "Ventas - Anular ventas",
     "Stock - Ver stock",
     "Stock - Ver movimientos",
     "Stock - Ver artículos",
@@ -13374,6 +13380,14 @@
     "tipo": {
      "$ref": "#/$defs/TipoLiquidacionSchema"
     },
+    "origen": {
+     "$ref": "#/$defs/OrigenLiquidacionSchema"
+    },
+    "idVenta": {
+     "x-bson": "objectId",
+     "x-ref": "VentaSchema",
+     "type": "string"
+    },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
      "type": "string"
@@ -17823,6 +17837,11 @@
      "items": {
       "type": "string"
      }
+    },
+    "idArticulo": {
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema",
+     "type": "string"
     }
    },
    "required": [
@@ -19535,6 +19554,72 @@
    },
    "additionalProperties": false
   },
+  "CreateVentaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/CreateVentaSchema",
+   "type": "object",
+   "properties": {
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "idClienteDestino": {
+     "type": "string",
+     "x-bson": "objectId"
+    },
+    "tipoDestino": {
+     "$ref": "#/$defs/TipoDestinoSchema"
+    },
+    "numero": {
+     "type": "string"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoVentaSchema"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    },
+    "fechaConfirmacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "moneda": {
+     "$ref": "#/$defs/MonedaFacturacionSchema"
+    },
+    "lineas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaVentaSchema"
+     }
+    },
+    "nota": {
+     "type": "string"
+    },
+    "idUsuarioActor": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    }
+   },
+   "required": [
+    "idClienteDestino",
+    "estado",
+    "fecha",
+    "moneda",
+    "lineas"
+   ],
+   "additionalProperties": false
+  },
   "CredencialesAlarmaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/CredencialesAlarmaSchema",
@@ -20974,6 +21059,14 @@
      "items": {
       "type": "string"
      }
+    },
+    "idVenta": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "idLineaVenta": {
+     "x-bson": "objectId",
+     "type": "string"
     },
     "componentes": {
      "type": "array",
@@ -24889,6 +24982,17 @@
     "Operativo",
     "En mantenimiento",
     "Fuera de servicio"
+   ]
+  },
+  "EstadoVentaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/EstadoVentaSchema",
+   "type": "string",
+   "enum": [
+    "Borrador",
+    "Confirmada",
+    "Cerrada",
+    "Anulada"
    ]
   },
   "EstadoZonaHikvisionSchema": {
@@ -32053,6 +32157,66 @@
    ],
    "additionalProperties": false
   },
+  "LineaVentaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/LineaVentaSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "x-bson": "objectId",
+     "type": "string"
+    },
+    "idServicioOfrecido": {
+     "type": "string",
+     "x-bson": "objectId"
+    },
+    "idArticulo": {
+     "type": "string",
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema"
+    },
+    "concepto": {
+     "type": "string"
+    },
+    "codigoExterno": {
+     "type": "string"
+    },
+    "unidad": {
+     "type": "string"
+    },
+    "cantidad": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "precioUnitario": {
+     "type": "number"
+    },
+    "descuento": {
+     "$ref": "#/$defs/DescuentoLineaLiquidacionSchema"
+    },
+    "alicuotaIVA": {
+     "type": "number"
+    },
+    "cantidadEntregada": {
+     "type": "number"
+    },
+    "cantidadDevuelta": {
+     "type": "number"
+    },
+    "cantidadLiquidada": {
+     "type": "number"
+    },
+    "cantidadAcreditada": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "idServicioOfrecido",
+    "idArticulo",
+    "cantidad"
+   ],
+   "additionalProperties": false
+  },
   "LiquidacionSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/LiquidacionSchema",
@@ -32090,6 +32254,14 @@
     },
     "tipo": {
      "$ref": "#/$defs/TipoLiquidacionSchema"
+    },
+    "origen": {
+     "$ref": "#/$defs/OrigenLiquidacionSchema"
+    },
+    "idVenta": {
+     "x-bson": "objectId",
+     "x-ref": "VentaSchema",
+     "type": "string"
     },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
@@ -36015,6 +36187,15 @@
     "Evento",
     "Consulta",
     "Comando"
+   ]
+  },
+  "OrigenLiquidacionSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/OrigenLiquidacionSchema",
+   "type": "string",
+   "enum": [
+    "Abono",
+    "Venta"
    ]
   },
   "PagadorPorServicioSchema": {
@@ -43181,6 +43362,12 @@
       "type": "string"
      }
     },
+    "origen": {
+     "$ref": "#/$defs/OrigenLiquidacionSchema"
+    },
+    "idVenta": {
+     "type": "string"
+    },
     "fechaCierre": {
      "type": "string"
     },
@@ -43748,6 +43935,11 @@
       "type": "string"
      }
     },
+    "idArticulo": {
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema",
+     "type": "string"
+    },
     "cliente": {
      "x-populate": {
       "ref": "ClienteSchema",
@@ -43767,6 +43959,14 @@
      "type": "array",
      "items": {
       "$ref": "#/$defs/ClienteSchema"
+     }
+    },
+    "articulo": {
+     "x-populate": {
+      "ref": "ArticuloSchema",
+      "localField": "idArticulo",
+      "foreignField": "_id",
+      "justOne": true
      }
     }
    },
@@ -46218,6 +46418,7 @@
    "enum": [
     "deposito",
     "persona",
+    "cliente",
     "proveedores",
     "instalado",
     "bajas",
@@ -46257,7 +46458,9 @@
     "Traspaso",
     "Recuento",
     "Baja",
-    "Reversión"
+    "Reversión",
+    "Venta",
+    "Devolución de venta"
    ]
   },
   "TipoParadaSchema": {
@@ -46296,7 +46499,8 @@
     "EventoGenerico",
     "Luminaria",
     "Puesta",
-    "MaterialServicioTecnico"
+    "MaterialServicioTecnico",
+    "Venta"
    ]
   },
   "TipoResumenDatosSchema": {
@@ -55382,6 +55586,14 @@
     "tipo": {
      "$ref": "#/$defs/TipoLiquidacionSchema"
     },
+    "origen": {
+     "$ref": "#/$defs/OrigenLiquidacionSchema"
+    },
+    "idVenta": {
+     "x-bson": "objectId",
+     "x-ref": "VentaSchema",
+     "type": "string"
+    },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
      "type": "string"
@@ -59667,6 +59879,11 @@
      "items": {
       "type": "string"
      }
+    },
+    "idArticulo": {
+     "x-bson": "objectId",
+     "x-ref": "ArticuloSchema",
+     "type": "string"
     }
    },
    "additionalProperties": false
@@ -61125,6 +61342,49 @@
    },
    "additionalProperties": false
   },
+  "UpdateVentaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/UpdateVentaSchema",
+   "type": "object",
+   "properties": {
+    "idClienteDestino": {
+     "type": "string",
+     "x-bson": "objectId"
+    },
+    "tipoDestino": {
+     "$ref": "#/$defs/TipoDestinoSchema"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoVentaSchema"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    },
+    "fechaConfirmacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "moneda": {
+     "$ref": "#/$defs/MonedaFacturacionSchema"
+    },
+    "lineas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaVentaSchema"
+     }
+    },
+    "nota": {
+     "type": "string"
+    },
+    "idUsuarioActor": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  },
   "UplinkSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/UplinkSchema",
@@ -62080,6 +62340,127 @@
     }
    },
    "additionalProperties": false
+  },
+  "VentaSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/VentaSchema",
+   "type": "object",
+   "properties": {
+    "_id": {
+     "type": "string"
+    },
+    "fechaCreacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "idCliente": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "string"
+    },
+    "idsAncestros": {
+     "x-bson": "objectId",
+     "x-ref": "ClienteSchema",
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "idClienteDestino": {
+     "type": "string",
+     "x-bson": "objectId"
+    },
+    "tipoDestino": {
+     "$ref": "#/$defs/TipoDestinoSchema"
+    },
+    "numero": {
+     "type": "string"
+    },
+    "estado": {
+     "$ref": "#/$defs/EstadoVentaSchema"
+    },
+    "fecha": {
+     "type": "string",
+     "x-bson": "date"
+    },
+    "fechaConfirmacion": {
+     "x-bson": "date",
+     "type": "string"
+    },
+    "moneda": {
+     "$ref": "#/$defs/MonedaFacturacionSchema"
+    },
+    "lineas": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/LineaVentaSchema"
+     }
+    },
+    "nota": {
+     "type": "string"
+    },
+    "idUsuarioActor": {
+     "x-bson": "objectId",
+     "x-ref": "UsuarioSchema",
+     "type": "string"
+    },
+    "cliente": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idCliente",
+      "foreignField": "_id",
+      "justOne": true
+     },
+     "$ref": "#/$defs/ClienteSchema"
+    },
+    "ancestros": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idsAncestros",
+      "foreignField": "_id",
+      "justOne": false
+     },
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ClienteSchema"
+     }
+    },
+    "clienteDestino": {
+     "x-populate": {
+      "ref": "ClienteSchema",
+      "localField": "idClienteDestino",
+      "foreignField": "_id",
+      "justOne": true
+     },
+     "$ref": "#/$defs/ClienteSchema"
+    },
+    "clienteExternoDestino": {
+     "x-populate": {
+      "ref": "ClienteExternoSchema",
+      "localField": "idClienteDestino",
+      "foreignField": "_id",
+      "justOne": true
+     },
+     "$ref": "#/$defs/ClienteExternoSchema"
+    },
+    "usuarioActor": {
+     "x-populate": {
+      "ref": "UsuarioSchema",
+      "localField": "idUsuarioActor",
+      "foreignField": "_id",
+      "justOne": true
+     }
+    }
+   },
+   "required": [
+    "idClienteDestino",
+    "estado",
+    "fecha",
+    "moneda",
+    "lineas"
+   ],
+   "additionalProperties": false,
+   "x-collection": "ventas"
   },
   "VentanaRecorridoSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",

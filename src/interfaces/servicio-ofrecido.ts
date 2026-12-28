@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { IArticulo } from './articulo';
 import { ClienteSchema } from './cliente';
 
 /**
@@ -46,6 +47,12 @@ export const ServicioOfrecidoSchema = z
       .array(z.string())
       .optional()
       .meta({ 'x-bson': 'objectId', 'x-ref': 'ServicioOfrecidoSchema' }),
+    // El artículo de stock que se vende con este producto. Único por emisor;
+    // sólo artículos sin `tipoEntidad`. Ausente = un servicio, como siempre.
+    idArticulo: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'ArticuloSchema' }),
     // Populate
     cliente: ClienteSchema.optional().meta({
       'x-populate': {
@@ -66,6 +73,14 @@ export const ServicioOfrecidoSchema = z
           justOne: false,
         },
       }),
+    articulo: z.custom<IArticulo>().optional().meta({
+      'x-populate': {
+        ref: 'ArticuloSchema',
+        localField: 'idArticulo',
+        foreignField: '_id',
+        justOne: true,
+      },
+    }),
   })
   .meta({ 'x-collection': 'serviciosofrecidos' });
 export type IServicioOfrecido = z.infer<typeof ServicioOfrecidoSchema>;
@@ -74,6 +89,7 @@ export const CreateServicioOfrecidoSchema = ServicioOfrecidoSchema.omit({
   _id: true,
   cliente: true,
   ancestros: true,
+  articulo: true,
 });
 export type ICreateServicioOfrecido = z.infer<
   typeof CreateServicioOfrecidoSchema
@@ -83,6 +99,7 @@ export const UpdateServicioOfrecidoSchema = ServicioOfrecidoSchema.omit({
   _id: true,
   cliente: true,
   ancestros: true,
+  articulo: true,
 }).partial();
 export type IUpdateServicioOfrecido = z.infer<
   typeof UpdateServicioOfrecidoSchema
