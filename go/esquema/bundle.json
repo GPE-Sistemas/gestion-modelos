@@ -5805,6 +5805,29 @@
    "additionalProperties": false,
    "x-collection": "configeventousuarios"
   },
+  "ConfigFotoAutomaticaDashcamSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ConfigFotoAutomaticaDashcamSchema",
+   "type": "object",
+   "properties": {
+    "activa": {
+     "type": "boolean"
+    },
+    "canales": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "categorias": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "additionalProperties": false
+  },
   "ConfigGeneralGPESchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ConfigGeneralGPESchema",
@@ -6270,6 +6293,9 @@
     },
     "solicitarEvidencia": {
      "type": "boolean"
+    },
+    "fotoAutomatica": {
+     "$ref": "#/$defs/ConfigFotoAutomaticaDashcamSchema"
     }
    },
    "additionalProperties": false
@@ -29882,6 +29908,9 @@
      "$ref": "#/$defs/EstadoEvidenciaDashcamSchema"
     },
     "fechaRecepcion": {
+     "type": "string"
+    },
+    "fechaCaptura": {
      "type": "string"
     }
    },
@@ -61782,6 +61811,9 @@
     "motivoFalsaAlarma": {
      "type": "string"
     },
+    "timestamp": {
+     "type": "string"
+    },
     "idDashcam": {
      "type": "string"
     },
@@ -62029,6 +62061,9 @@
      "type": "boolean"
     },
     "motivoFalsaAlarma": {
+     "type": "string"
+    },
+    "timestamp": {
      "type": "string"
     }
    },
