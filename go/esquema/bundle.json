@@ -5818,12 +5818,6 @@
      "items": {
       "type": "number"
      }
-    },
-    "categorias": {
-     "type": "array",
-     "items": {
-      "type": "string"
-     }
     }
    },
    "additionalProperties": false
