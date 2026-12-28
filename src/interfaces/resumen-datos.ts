@@ -6,6 +6,7 @@ import { MonedaFacturacionSchema } from './facturacion-cliente';
 import {
   AlicuotaLiquidacionSchema,
   LineaLiquidacionSchema,
+  OrigenLiquidacionSchema,
   TipoCambioLiquidacionSchema,
   ValidacionLiquidacionSchema,
 } from './liquidacion';
@@ -385,6 +386,9 @@ export const ResumenLiquidacionClienteSchema = z.object({
   tipoDestino: TipoDestinoSchema.optional(),
   // Los destinos que agrupa (el pagador más los que lo declaran en pagadoPor)
   idsClientesDestino: z.array(z.string()).optional(),
+  origen: OrigenLiquidacionSchema.optional(), // Default 'Abono'
+  // Con origen 'Venta' el borrador es uno por venta, no por (pagador, día)
+  idVenta: z.string().optional(),
   fechaCierre: z.string().optional(), // El día que disparó el borrador (ISO)
   moneda: MonedaFacturacionSchema.optional(),
   lineas: z.array(LineaLiquidacionSchema).optional(),

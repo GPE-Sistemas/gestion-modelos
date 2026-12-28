@@ -50,6 +50,7 @@ export * from './articulo';
 export * from './custodio';
 export * from './operacion-stock';
 export * from './saldo-stock';
+export * from './venta';
 export * from './soap';
 export * from './tipo-evento';
 export * from './token';

@@ -57,6 +57,8 @@ export const TipoOperacionStockSchema = z.enum([
   'Recuento',
   'Baja',
   'Reversión',
+  'Venta', // depósito o persona → cliente
+  'Devolución de venta', // cliente → depósito
 ]);
 export type TipoOperacionStock = z.infer<typeof TipoOperacionStockSchema>;
 
@@ -76,11 +78,14 @@ export const LUGARES_FIJOS = [
 ] as const;
 export type LugarFijoStock = (typeof LUGARES_FIJOS)[number];
 
-/** `deposito` (id = IUbicacion categoría Depósito) y `persona` (id =
- *  Custodio) llevan `id`; los fijos no, salvo `proveedores` (id opcional). */
+/** `deposito` (id = IUbicacion categoría Depósito), `persona` (id = Custodio)
+ *  y `cliente` (id = quien compró: ICliente o IClienteExterno, según el
+ *  `tipoDestino` de la Venta) llevan `id`; los fijos no, salvo `proveedores`
+ *  (id opcional). `cliente` lleva saldo: así no se devuelve más de lo vendido. */
 export const TipoLugarStockSchema = z.enum([
   'deposito',
   'persona',
+  'cliente',
   ...LUGARES_FIJOS,
 ]);
 export type TipoLugarStock = z.infer<typeof TipoLugarStockSchema>;
@@ -89,6 +94,7 @@ export type TipoLugarStock = z.infer<typeof TipoLugarStockSchema>;
 export const LUGARES_CON_ID: readonly TipoLugarStock[] = [
   'deposito',
   'persona',
+  'cliente',
 ];
 
 export const TipoReferenciaStockSchema = z.enum([
@@ -96,6 +102,7 @@ export const TipoReferenciaStockSchema = z.enum([
   'Luminaria',
   'Puesta',
   'MaterialServicioTecnico',
+  'Venta',
 ]);
 export type TipoReferenciaStock = z.infer<typeof TipoReferenciaStockSchema>;
 

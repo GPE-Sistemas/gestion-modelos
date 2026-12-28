@@ -425,6 +425,14 @@ export const AccionesRolSchema = z.enum([
   'Facturación - Exportar liquidaciones',
   'Facturación - Editar configuración de facturación',
   'Facturación - Ver importes', // Nivel 0 no lo tiene por defecto
+  // Ventas de artículos (Facturación + Stock). Los importes siguen con
+  // 'Facturación - Ver importes'.
+  'Ventas - Ver ventas',
+  'Ventas - Crear ventas',
+  'Ventas - Confirmar ventas',
+  'Ventas - Entregar',
+  'Ventas - Registrar devoluciones',
+  'Ventas - Anular ventas',
   // *******************************************
   // MÓDULO STOCK
   // *******************************************

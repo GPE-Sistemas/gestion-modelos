@@ -21,6 +21,13 @@ export const EstadoLiquidacionSchema = z.enum([
 ]);
 export type EstadoLiquidacion = z.infer<typeof EstadoLiquidacionSchema>;
 
+/**
+ * De dónde salen las líneas. `Venta`: lo cobra una sola Venta (`idVenta`), en
+ * un documento propio, fuera del ciclo de abonos. Ausente = 'Abono'.
+ */
+export const OrigenLiquidacionSchema = z.enum(['Abono', 'Venta']);
+export type OrigenLiquidacion = z.infer<typeof OrigenLiquidacionSchema>;
+
 /** Snapshot del emisor, congelado al emitir. */
 export const EmisorLiquidacionSchema = z.object({
   razonSocial: z.string().optional(),
@@ -62,6 +69,9 @@ export const DetalleLineaLiquidacionSchema = z.object({
     .array(z.string())
     .optional()
     .meta({ 'x-bson': 'objectId' }),
+  // La línea de la Venta que se cobra (sólo con origen 'Venta')
+  idVenta: z.string().optional().meta({ 'x-bson': 'objectId' }),
+  idLineaVenta: z.string().optional().meta({ 'x-bson': 'objectId' }),
   componentes: z.array(ComponenteLineaLiquidacionSchema).optional(),
   // PorCliente: dispositivos que cubre el cargo fijo. Informativo, no multiplica
   cubre: z.number().optional(),
@@ -209,6 +219,11 @@ export const LiquidacionSchema = z
     // Lo asigna gestion-datos-go al crear (colección `counters`)
     numero: z.string().optional(),
     tipo: TipoLiquidacionSchema,
+    origen: OrigenLiquidacionSchema.optional(), // Default 'Abono'
+    idVenta: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'VentaSchema' }),
     // Si es nota de crédito: la liquidación que corrige
     idLiquidacionOrigen: z.string().optional().meta({ 'x-bson': 'objectId' }),
 
