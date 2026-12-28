@@ -71,7 +71,8 @@ export const ConfigFotoAutomaticaDashcamSchema = z.object({
   /** Sin cargar = apagada. */
   activa: z.boolean().optional(),
   /** Canales que sacan foto (`canales[].numero`). */
-  canales: z.array(z.number()).optional(),});
+  canales: z.array(z.number()).optional(),
+});
 export type IConfigFotoAutomaticaDashcam = z.infer<
   typeof ConfigFotoAutomaticaDashcamSchema
 >;
