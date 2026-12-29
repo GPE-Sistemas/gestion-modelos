@@ -296,9 +296,16 @@ export const ModuloEventosTecnicosSchema = z.object({
   /** Distancia máxima, en metros, entre el técnico y el equipo (luminaria o
    *  puesta, sirena, domicilio de la alarma) para poder poner un servicio
    *  técnico 'En Atención'. Vale la del cliente del servicio técnico o la del
-   *  ancestro más cercano que la tenga; si nadie la define, 15 m. Sólo la
-   *  cambia un usuario de cliente nivel 0. */
+   *  ancestro más cercano que la tenga; si nadie la define, 15 m. La puede
+   *  cambiar el administrador del propio cliente, además de un cliente
+   *  superior o el nivel 0. */
   distanciaMaximaIntervencion: z.number().optional(),
+  /** Si administración tiene que revisar lo que hizo el técnico antes de
+   *  finalizar el servicio técnico. Vale la del cliente del servicio técnico o
+   *  la del ancestro más cercano que la tenga; si nadie la define, sí requiere.
+   *  La puede cambiar el administrador del propio cliente, además de un
+   *  cliente superior o el nivel 0. */
+  requiereAprobacion: z.boolean().optional(),
 });
 export type IModuloEventosTecnicos = z.infer<
   typeof ModuloEventosTecnicosSchema

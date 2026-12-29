@@ -410,6 +410,7 @@
     "Facturación - Emitir liquidaciones",
     "Facturación - Aplicar ajustes",
     "Facturación - Anular liquidaciones",
+    "Facturación - Emitir notas de crédito",
     "Facturación - Exportar liquidaciones",
     "Facturación - Editar configuración de facturación",
     "Facturación - Ver importes",
@@ -2613,6 +2614,15 @@
    "additionalProperties": false,
    "x-collection": "certificadoentidads"
   },
+  "ClaseCreditoSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ClaseCreditoSchema",
+   "type": "string",
+   "enum": [
+    "Cantidad",
+    "Importe"
+   ]
+  },
   "ClaveUsuarioAlarmaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "$id": "#/$defs/ClaveUsuarioAlarmaSchema",
@@ -2807,7 +2817,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -6390,33 +6403,21 @@
      "type": "string"
     },
     "tokensEntrada": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensCache": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensSalida": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "ms": {
@@ -7826,7 +7827,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -8603,33 +8607,21 @@
      "type": "string"
     },
     "tokensEntrada": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensCache": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "tokensSalida": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "ms": {
@@ -9414,13 +9406,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -13410,6 +13398,13 @@
     },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
+     "x-ref": "LiquidacionSchema",
+     "type": "string"
+    },
+    "motivoNotaCredito": {
+     "type": "string"
+    },
+    "idOperacionCliente": {
      "type": "string"
     },
     "periodoInicio": {
@@ -14102,13 +14097,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -14242,13 +14233,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -14382,13 +14369,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -21143,7 +21126,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "visitado": {
      "type": "boolean"
@@ -21798,13 +21784,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -22030,13 +22012,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -23314,13 +23292,9 @@
      "type": "string"
     },
     "accessAllowTime": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "areaIds": {
@@ -23330,23 +23304,15 @@
      }
     },
     "memo": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "oneClickArming": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     }
    },
@@ -23596,13 +23562,9 @@
      "$ref": "#/$defs/ProximoGetDownlinkJobSchema"
     },
     "idUsuario": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "datosExtra": {
@@ -24826,13 +24788,9 @@
      "$ref": "#/$defs/CodigoEstadoLuminariaSchema"
     },
     "encendida": {
-     "anyOf": [
-      {
-       "type": "boolean"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "boolean",
+      "null"
      ]
     },
     "motivo": {
@@ -25086,7 +25044,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -25146,7 +25107,10 @@
         {
          "type": "number"
         }
-       ]
+       ],
+       "items": false,
+       "minItems": 2,
+       "maxItems": 2
       }
      },
      "required": [
@@ -30890,7 +30854,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "radius": {
      "type": "number"
@@ -30923,7 +30890,10 @@
        {
         "type": "number"
        }
-      ]
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
      }
     }
    },
@@ -30982,7 +30952,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     }
    },
    "required": [
@@ -31014,10 +30987,16 @@
          {
           "type": "number"
          }
-        ]
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
        }
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 1,
+     "maxItems": 1
     }
    },
    "required": [
@@ -31873,13 +31852,9 @@
          "type": "string"
         },
         "perfilNombre": {
-         "anyOf": [
-          {
-           "type": "string"
-          },
-          {
-           "type": "null"
-          }
+         "type": [
+          "string",
+          "null"
          ]
         }
        },
@@ -31930,13 +31905,9 @@
      ]
     },
     "perfilNombre": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "elegible": {
@@ -32129,6 +32100,12 @@
     "idUsuarioAjuste": {
      "x-bson": "objectId",
      "type": "string"
+    },
+    "indiceLineaOrigen": {
+     "type": "number"
+    },
+    "claseCredito": {
+     "$ref": "#/$defs/ClaseCreditoSchema"
     }
    },
    "required": [
@@ -32231,6 +32208,9 @@
     },
     "cantidadAcreditada": {
      "type": "number"
+    },
+    "cantidadCancelada": {
+     "type": "number"
     }
    },
    "required": [
@@ -32288,7 +32268,17 @@
     },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
+     "x-ref": "LiquidacionSchema",
      "type": "string"
+    },
+    "motivoNotaCredito": {
+     "type": "string"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "netoAcreditado": {
+     "type": "number"
     },
     "periodoInicio": {
      "type": "string",
@@ -33509,13 +33499,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -33728,13 +33714,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -33947,13 +33929,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -34072,7 +34050,10 @@
          {
           "type": "number"
          }
-        ]
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
        }
       },
       "inicio": {
@@ -35209,6 +35190,9 @@
     },
     "distanciaMaximaIntervencion": {
      "type": "number"
+    },
+    "requiereAprobacion": {
+     "type": "boolean"
     }
    },
    "additionalProperties": false
@@ -35614,23 +35598,15 @@
      "type": "string"
     },
     "perfilNombre": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "prioridad": {
-     "anyOf": [
-      {
-       "type": "number"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "number",
+      "null"
      ]
     },
     "esEfectivo": {
@@ -37501,13 +37477,9 @@
      "type": "number"
     },
     "nombre": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     },
     "detalle": {
@@ -37517,13 +37489,9 @@
      "type": "string"
     },
     "fecha": {
-     "anyOf": [
-      {
-       "type": "string"
-      },
-      {
-       "type": "null"
-      }
+     "type": [
+      "string",
+      "null"
      ]
     }
    },
@@ -50174,7 +50142,10 @@
            {
             "type": "number"
            }
-          ]
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
          }
         }
        }
@@ -51642,13 +51613,9 @@
     "armadoPor": {
      "type": "array",
      "items": {
-      "anyOf": [
-       {
-        "type": "string"
-       },
-       {
-        "type": "null"
-       }
+      "type": [
+       "string",
+       "null"
       ]
      }
     },
@@ -55619,6 +55586,13 @@
     },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
+     "x-ref": "LiquidacionSchema",
+     "type": "string"
+    },
+    "motivoNotaCredito": {
+     "type": "string"
+    },
+    "idOperacionCliente": {
      "type": "string"
     },
     "periodoInicio": {
@@ -56255,13 +56229,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -56395,13 +56365,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -56535,13 +56501,9 @@
            "type": "string"
           },
           "nombre": {
-           "anyOf": [
-            {
-             "type": "string"
-            },
-            {
-             "type": "null"
-            }
+           "type": [
+            "string",
+            "null"
            ]
           }
          },
@@ -62595,7 +62557,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "salidaCoords": {
      "type": "array",
@@ -62606,7 +62571,10 @@
       {
        "type": "number"
       }
-     ]
+     ],
+     "items": false,
+     "minItems": 2,
+     "maxItems": 2
     },
     "trips": {
      "type": "array",
