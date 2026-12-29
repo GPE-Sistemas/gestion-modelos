@@ -9,7 +9,7 @@ import type { IUsuario } from './usuario';
  * Borrador → Confirmada → Cerrada, o Borrador/Confirmada → Anulada.
  * - Borrador: editable; no congela precios ni mueve stock.
  * - Confirmada: precios y cantidades congelados.
- * - Cerrada: entregada y liquidada por completo.
+ * - Cerrada: sin nada por entregar, liquidar ni acreditar.
  * El avance de la entrega y del cobro no es un estado: sale de las cantidades
  * de las líneas.
  */
@@ -25,7 +25,7 @@ export type EstadoVenta = z.infer<typeof EstadoVentaSchema>;
  * Línea de la venta. Un artículo aparece una sola vez por venta. Concepto,
  * código, unidad, alícuota y precio se copian al confirmar.
  *
- * Las cuatro cantidades acumuladas las escribe sólo gestion-datos-go, en la
+ * Las cantidades acumuladas las escribe sólo gestion-datos-go, en la
  * misma transacción que el movimiento de stock o la liquidación. Son
  * independientes a propósito: hoy se cobra sólo lo entregado, pero esa regla
  * vive en las APIs y no acá, porque puede cambiar (cobro por adelantado).

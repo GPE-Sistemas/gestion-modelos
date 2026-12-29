@@ -410,6 +410,7 @@
     "Facturación - Emitir liquidaciones",
     "Facturación - Aplicar ajustes",
     "Facturación - Anular liquidaciones",
+    "Facturación - Emitir notas de crédito",
     "Facturación - Exportar liquidaciones",
     "Facturación - Editar configuración de facturación",
     "Facturación - Ver importes",
@@ -2612,6 +2613,15 @@
    },
    "additionalProperties": false,
    "x-collection": "certificadoentidads"
+  },
+  "ClaseCreditoSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/ClaseCreditoSchema",
+   "type": "string",
+   "enum": [
+    "Cantidad",
+    "Importe"
+   ]
   },
   "ClaveUsuarioAlarmaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -13394,6 +13404,13 @@
     },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
+     "x-ref": "LiquidacionSchema",
+     "type": "string"
+    },
+    "motivoNotaCredito": {
+     "type": "string"
+    },
+    "idOperacionCliente": {
      "type": "string"
     },
     "periodoInicio": {
@@ -32089,6 +32106,12 @@
     "idUsuarioAjuste": {
      "x-bson": "objectId",
      "type": "string"
+    },
+    "indiceLineaOrigen": {
+     "type": "number"
+    },
+    "claseCredito": {
+     "$ref": "#/$defs/ClaseCreditoSchema"
     }
    },
    "required": [
@@ -32248,7 +32271,17 @@
     },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
+     "x-ref": "LiquidacionSchema",
      "type": "string"
+    },
+    "motivoNotaCredito": {
+     "type": "string"
+    },
+    "idOperacionCliente": {
+     "type": "string"
+    },
+    "netoAcreditado": {
+     "type": "number"
     },
     "periodoInicio": {
      "type": "string",
@@ -55556,6 +55589,13 @@
     },
     "idLiquidacionOrigen": {
      "x-bson": "objectId",
+     "x-ref": "LiquidacionSchema",
+     "type": "string"
+    },
+    "motivoNotaCredito": {
+     "type": "string"
+    },
+    "idOperacionCliente": {
      "type": "string"
     },
     "periodoInicio": {
