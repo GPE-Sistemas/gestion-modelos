@@ -299,6 +299,12 @@ export const ModuloEventosTecnicosSchema = z.object({
    *  ancestro más cercano que la tenga; si nadie la define, 15 m. Sólo la
    *  cambia un usuario de cliente nivel 0. */
   distanciaMaximaIntervencion: z.number().optional(),
+  /** Si administración tiene que revisar lo que hizo el técnico antes de
+   *  finalizar el servicio técnico. Vale la del cliente del servicio técnico o
+   *  la del ancestro más cercano que la tenga; si nadie la define, sí requiere.
+   *  A diferencia de `distanciaMaximaIntervencion`, la puede cambiar el
+   *  administrador del propio cliente. */
+  requiereAprobacion: z.boolean().optional(),
 });
 export type IModuloEventosTecnicos = z.infer<
   typeof ModuloEventosTecnicosSchema

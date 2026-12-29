@@ -35160,6 +35160,9 @@
     },
     "distanciaMaximaIntervencion": {
      "type": "number"
+    },
+    "requiereAprobacion": {
+     "type": "boolean"
     }
    },
    "additionalProperties": false
