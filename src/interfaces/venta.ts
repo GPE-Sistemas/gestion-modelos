@@ -51,6 +51,8 @@ export const LineaVentaSchema = z.object({
   cantidadDevuelta: z.number().optional(),
   cantidadLiquidada: z.number().optional(),
   cantidadAcreditada: z.number().optional(),
+  // Lo que no se va a entregar: la venta se cerró con lo entregado
+  cantidadCancelada: z.number().optional(),
 });
 export type ILineaVenta = z.infer<typeof LineaVentaSchema>;
 

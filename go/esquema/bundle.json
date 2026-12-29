@@ -32214,6 +32214,9 @@
     },
     "cantidadAcreditada": {
      "type": "number"
+    },
+    "cantidadCancelada": {
+     "type": "number"
     }
    },
    "required": [
