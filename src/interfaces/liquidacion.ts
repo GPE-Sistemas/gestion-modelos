@@ -9,9 +9,22 @@ export const TipoLiquidacionSchema = z.enum(['Liquidacion', 'NotaCredito']);
 export type TipoLiquidacion = z.infer<typeof TipoLiquidacionSchema>;
 
 /**
+ * Qué acredita una línea de una nota de crédito. `Cantidad`: mercadería de una
+ * venta que ya volvió; suma a lo acreditado de la venta (`cantidadAcreditada`).
+ * `Importe`: un precio, una bonificación o un abono; no cambia las cantidades.
+ * Ninguna mueve stock: eso lo hace la devolución.
+ */
+export const ClaseCreditoSchema = z.enum(['Cantidad', 'Importe']);
+export type ClaseCredito = z.infer<typeof ClaseCreditoSchema>;
+
+/**
  * Borrador → Emitida → Cobrada, o Emitida → Anulada. Sólo el Borrador se
  * recalcula y admite ajustes; una emitida no cambia de importe: se corrige con
  * una nota de crédito.
+ *
+ * Una nota de crédito no pasa por Borrador y sigue el cobro de la liquidación
+ * que corrige: es Cobrada cuando esa liquidación lo es, para restar del mismo
+ * total. No indica si se devolvió el dinero. Se puede anular en los dos estados.
  */
 export const EstadoLiquidacionSchema = z.enum([
   'Borrador',
@@ -125,6 +138,11 @@ export const LineaLiquidacionSchema = z.object({
   esAjuste: z.boolean().optional(),
   motivoAjuste: z.string().optional(), // Obligatorio si esAjuste
   idUsuarioAjuste: z.string().optional().meta({ 'x-bson': 'objectId' }), // Quién lo autorizó
+
+  // Sólo en una nota de crédito: la posición, en `lineas` de la liquidación que
+  // corrige, de la línea que acredita (las de una emitida no cambian)
+  indiceLineaOrigen: z.number().optional(),
+  claseCredito: ClaseCreditoSchema.optional(),
 });
 export type ILineaLiquidacion = z.infer<typeof LineaLiquidacionSchema>;
 
@@ -225,7 +243,16 @@ export const LiquidacionSchema = z
       .optional()
       .meta({ 'x-bson': 'objectId', 'x-ref': 'VentaSchema' }),
     // Si es nota de crédito: la liquidación que corrige
-    idLiquidacionOrigen: z.string().optional().meta({ 'x-bson': 'objectId' }),
+    idLiquidacionOrigen: z
+      .string()
+      .optional()
+      .meta({ 'x-bson': 'objectId', 'x-ref': 'LiquidacionSchema' }),
+    motivoNotaCredito: z.string().optional(), // Obligatorio si es nota de crédito
+    // Lo genera quien pide la nota: un reintento no acredita dos veces
+    idOperacionCliente: z.string().optional(),
+    // En la liquidación corregida: suma del neto de sus notas vigentes. Lo
+    // escribe sólo gestion-datos-go, en la transacción de la nota. Ausente = 0
+    netoAcreditado: z.number().optional(),
 
     periodoInicio: z.string().meta({ 'x-bson': 'date' }),
     periodoFin: z.string().meta({ 'x-bson': 'date' }),
@@ -292,6 +319,7 @@ export type ILiquidacion = z.infer<typeof LiquidacionSchema>;
 export const CreateLiquidacionSchema = LiquidacionSchema.omit({
   _id: true,
   fechaCreacion: true,
+  netoAcreditado: true,
   cliente: true,
   ancestros: true,
   clienteDestino: true,
@@ -304,6 +332,7 @@ export const UpdateLiquidacionSchema = LiquidacionSchema.omit({
   fechaCreacion: true,
   idCliente: true,
   idsAncestros: true,
+  netoAcreditado: true,
   cliente: true,
   ancestros: true,
   clienteDestino: true,

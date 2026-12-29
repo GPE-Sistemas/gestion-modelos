@@ -422,6 +422,7 @@ export const AccionesRolSchema = z.enum([
   'Facturación - Emitir liquidaciones',
   'Facturación - Aplicar ajustes',
   'Facturación - Anular liquidaciones',
+  'Facturación - Emitir notas de crédito',
   'Facturación - Exportar liquidaciones',
   'Facturación - Editar configuración de facturación',
   'Facturación - Ver importes', // Nivel 0 no lo tiene por defecto
