@@ -16146,6 +16146,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "uniqueId": {
          "type": "string"
         },
@@ -16267,6 +16276,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "uniqueId": {
          "type": "string"
         },
@@ -16385,6 +16403,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "devEui": {
          "type": "string"
         },
@@ -16470,6 +16497,15 @@
         },
         "raw": {
          "type": "string"
+        },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
         },
         "bateria": {
          "type": "number"
@@ -16713,6 +16749,15 @@
         },
         "raw": {
          "type": "string"
+        },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
         },
         "deviceId": {
          "type": "string"
@@ -38064,6 +38109,15 @@
     "raw": {
      "type": "string"
     },
+    "precision": {
+     "type": "number"
+    },
+    "ubicacionSimulada": {
+     "type": "boolean"
+    },
+    "saltoSospechoso": {
+     "$ref": "#/$defs/SaltoSospechosoSchema"
+    },
     "uniqueId": {
      "type": "string"
     },
@@ -39672,6 +39726,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "uniqueId": {
          "type": "string"
         },
@@ -39883,6 +39946,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "uniqueId": {
          "type": "string"
         },
@@ -40091,6 +40163,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "devEui": {
          "type": "string"
         },
@@ -40266,6 +40347,15 @@
         },
         "raw": {
          "type": "string"
+        },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
         },
         "bateria": {
          "type": "number"
@@ -40780,6 +40870,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "deviceId": {
          "type": "string"
         },
@@ -41179,6 +41278,15 @@
     "raw": {
      "type": "string"
     },
+    "precision": {
+     "type": "number"
+    },
+    "ubicacionSimulada": {
+     "type": "boolean"
+    },
+    "saltoSospechoso": {
+     "$ref": "#/$defs/SaltoSospechosoSchema"
+    },
     "uniqueId": {
      "type": "string"
     },
@@ -41432,6 +41540,15 @@
     "raw": {
      "type": "string"
     },
+    "precision": {
+     "type": "number"
+    },
+    "ubicacionSimulada": {
+     "type": "boolean"
+    },
+    "saltoSospechoso": {
+     "$ref": "#/$defs/SaltoSospechosoSchema"
+    },
     "bateria": {
      "type": "number"
     },
@@ -41472,6 +41589,15 @@
     },
     "raw": {
      "type": "string"
+    },
+    "precision": {
+     "type": "number"
+    },
+    "ubicacionSimulada": {
+     "type": "boolean"
+    },
+    "saltoSospechoso": {
+     "$ref": "#/$defs/SaltoSospechosoSchema"
     }
    },
    "additionalProperties": false
@@ -41507,6 +41633,15 @@
     },
     "raw": {
      "type": "string"
+    },
+    "precision": {
+     "type": "number"
+    },
+    "ubicacionSimulada": {
+     "type": "boolean"
+    },
+    "saltoSospechoso": {
+     "$ref": "#/$defs/SaltoSospechosoSchema"
     },
     "devEui": {
      "type": "string"
@@ -41551,6 +41686,15 @@
     },
     "raw": {
      "type": "string"
+    },
+    "precision": {
+     "type": "number"
+    },
+    "ubicacionSimulada": {
+     "type": "boolean"
+    },
+    "saltoSospechoso": {
+     "$ref": "#/$defs/SaltoSospechosoSchema"
     },
     "deviceId": {
      "type": "string"
@@ -43758,6 +43902,28 @@
    ],
    "additionalProperties": false,
    "x-collection": "saldostocks"
+  },
+  "SaltoSospechosoSchema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "$id": "#/$defs/SaltoSospechosoSchema",
+   "type": "object",
+   "properties": {
+    "distancia": {
+     "type": "number"
+    },
+    "segundos": {
+     "type": "number"
+    },
+    "velocidad": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "distancia",
+    "segundos",
+    "velocidad"
+   ],
+   "additionalProperties": false
   },
   "SensorPorZonaSchema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -58162,6 +58328,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "uniqueId": {
          "type": "string"
         },
@@ -58283,6 +58458,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "uniqueId": {
          "type": "string"
         },
@@ -58401,6 +58585,15 @@
         "raw": {
          "type": "string"
         },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
+        },
         "devEui": {
          "type": "string"
         },
@@ -58486,6 +58679,15 @@
         },
         "raw": {
          "type": "string"
+        },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
         },
         "bateria": {
          "type": "number"
@@ -58729,6 +58931,15 @@
         },
         "raw": {
          "type": "string"
+        },
+        "precision": {
+         "type": "number"
+        },
+        "ubicacionSimulada": {
+         "type": "boolean"
+        },
+        "saltoSospechoso": {
+         "$ref": "#/$defs/SaltoSospechosoSchema"
         },
         "deviceId": {
          "type": "string"
