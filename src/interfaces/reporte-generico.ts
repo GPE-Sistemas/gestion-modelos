@@ -220,6 +220,17 @@ export type IReporteLuminariaCitiLightAlerta = z.infer<
   typeof ReporteLuminariaCitiLightAlertaSchema
 >;
 
+/**
+ * Desplazamiento imposible respecto de la última posición confiable. Lo calcula
+ * gestion-api-gestion al recibir la posición de un teléfono.
+ */
+export const SaltoSospechosoSchema = z.object({
+  distancia: z.number(), // Metros, ya descontada la precisión de ambos puntos
+  segundos: z.number(), // Entre las dos mediciones
+  velocidad: z.number(), // km/h
+});
+export type ISaltoSospechoso = z.infer<typeof SaltoSospechosoSchema>;
+
 export const ReporteTrackerSchema = z.object({
   fechaDevice: z.string().optional(),
   geojson: GeoJSONPointSchema.optional(),
@@ -230,6 +241,11 @@ export const ReporteTrackerSchema = z.object({
   orientacion: z.number().optional(),
   ignicion: z.boolean().optional(),
   raw: z.string().optional(), // Crudo para diagnóstico o datos adicionales no estructurados
+  // Sólo los trae el rastreo de la app (teléfono suelto o asignado a un
+  // vehículo). Son avisos: no invalidan la posición.
+  precision: z.number().optional(), // Radio de error informado por el GPS, en metros
+  ubicacionSimulada: z.boolean().optional(), // Marca del sistema operativo. Ausente = no se sabe
+  saltoSospechoso: SaltoSospechosoSchema.optional(),
 });
 export type IReporteTracker = z.infer<typeof ReporteTrackerSchema>;
 
